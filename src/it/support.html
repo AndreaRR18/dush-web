@@ -126,7 +126,7 @@
 
         <h3 class="card__title">Perché alcuni percorsi mancano dai totali?</h3>
         <p>dush può misurare solo quello che macOS gli fa leggere. Un percorso che non può leggere manca dai totali, e un banner nei risultati dice quanti sono. Di solito sono cartelle che macOS tiene private, file di un altro account, o un file system che non riesce a elencarli, come quello di un iPhone accoppiato.</p>
-        <p>L'accesso completo al disco, in Impostazioni › Privacy, permette a dush di leggerne alcuni. Il banner dà solo il numero, perché dush non conserva quei percorsi.</p>
+        <p>L'accesso completo al disco, in Impostazioni › Privacy, permette a dush di leggerne alcuni. Il pulsante Mostra elenco… del banner nomina ognuno e dice perché. dush conserva quell'elenco con la scansione, su questo Mac, fino a 1.000 percorsi. Una scansione salvata prima della versione 2.1 non ce l'ha finché non la riscansioni.</p>
         <p>Tutto quello che hai escluso, nelle opzioni di una scansione o in Impostazioni › Esclusioni, manca lo stesso.</p>
 
         <h3 class="card__title">Perché Tutto il Mac non si aggiorna da solo?</h3>
@@ -134,12 +134,15 @@
         <p>Sotto i risultati, dush confronta il suo totale con lo spazio occupato indicato dal disco. La differenza sono istantanee APFS, spazio eliminabile dal sistema e ciò che dush non ha potuto leggere, come i file di altri account. L'accesso completo al disco, in Impostazioni › Privacy, permette a dush di leggerne una parte.</p>
 
         <h3 class="card__title">Posso continuare a usare dush mentre scansiona?</h3>
-        <p>Sì. Ogni sezione si apre subito sull'ultima scansione e gli aggiornamenti vanno in background, così nel frattempo puoi guardare i risultati, aprire altre sezioni e chiedere ad Apple Intelligence. All'apertura, dush aggiorna solo le sezioni la cui ultima scansione ha almeno tre giorni. Le scansioni fanno a turno, e Tutto il Mac ha una corsia tutta sua, così non trattiene mai le altre.</p>
+        <p>Sì. Ogni sezione si apre subito sull'ultima scansione e gli aggiornamenti vanno in background, così nel frattempo puoi guardare i risultati, aprire altre sezioni e chiedere ad Apple Intelligence. All'apertura, dush aggiorna le sezioni la cui ultima scansione è più vecchia di quanto hai scelto in Impostazioni › Generali › Tenere aggiornate le sezioni (all'inizio, tre giorni). Le scansioni fanno a turno, e Tutto il Mac ha una corsia tutta sua, così non trattiene mai le altre.</p>
         <p>Riscansiona (⌘R) aggiorna subito la sezione sullo schermo. Esc ne interrompe l'aggiornamento, e l'ultima scansione resta.</p>
 
         <h3 class="card__title">Perché una risposta di Apple Intelligence può essere sbagliata?</h3>
         <p>È un modello piccolo che gira sul tuo Mac, e non vede mai cosa c'è dentro i tuoi file. Lavora con dettagli come percorso, dimensione e qualche nome. Quindi può sbagliare a valutare cos'è un elemento, e non può sapere cosa conta per te.</p>
         <p>Prendi un verdetto come punto di partenza, e guarda l'elemento tu prima di decidere. L'app mostra cosa è stato detto al modello, sotto la risposta.</p>
+
+        <h3 class="card__title">Dov'è il pulsante Elimina?</h3>
+        <p>dush non elimina mai nulla, quindi non ce n'è uno che lo faccia. Elimina… nell'inspector, nel menu di una riga e nel menu Elemento (⌘⌫) apre invece un foglio: lo dice, mostra come rimuovere l'elemento tu stesso nel Finder e offre Mostra nel Finder. Ti avvisa quando macOS o un'app usa quell'elemento. Eliminare è un passo tuo, nel Finder o nel Terminale.</p>
 
         <h3 class="card__title">Come svuoto ciò che dush ha salvato?</h3>
         <p>Scegli Svuota dati salvati… in fondo alla barra laterale o in Impostazioni › Generali. dush chiede prima, poi rimuove le scansioni salvate di ogni sezione, compresi i preferiti e le cartelle recenti, insieme all'elenco dei file di grandi dimensioni e alla misura delle cache di sviluppo. I tuoi file restano esattamente dove sono. Anche le risposte ricordate di Apple Intelligence, le tue impostazioni e i tuoi preferiti restano.</p>

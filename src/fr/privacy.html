@@ -84,7 +84,7 @@
           <p class="label">dush pour Mac, la ligne de commande et ce site</p>
           <h1 class="title" id="privacy-title">Politique de <em>confidentialité</em></h1>
           <p class="lead">dush pour Mac ne collecte rien et n’envoie rien. Cette page dit exactement ce qu’il lit, ce qu’il garde et où.</p>
-          <p class="caption">Dernière mise à jour <time datetime="2026-11-27">27 novembre 2026</time></p>
+          <p class="caption">Dernière mise à jour <time datetime="2026-12-05">5 décembre 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -129,7 +129,7 @@
         <h2 class="doc__heading" id="keeps-title">Ce qu’il garde</h2>
         <p>dush ne garde ces choses que sur ce Mac, dans le dossier propre de l’app. Il ne synchronise rien et n’envoie rien.</p>
         <ul class="list">
-          <li><strong>Analyses enregistrées de chaque section&nbsp;:</strong> pour chaque endroit de la barre latérale, favoris et dossiers récents compris, ses 10 dernières analyses&nbsp;: quand, et les noms, chemins et tailles des plus gros éléments trouvés. La liste des fichiers volumineux et la mesure de vos caches de développement sont gardées de la même façon.</li>
+          <li><strong>Analyses enregistrées de chaque section&nbsp;:</strong> pour chaque endroit de la barre latérale, favoris et dossiers récents compris, ses 10 dernières analyses&nbsp;: quand, et les noms, chemins et tailles des plus gros éléments trouvés. La liste des fichiers volumineux et la mesure de vos caches de développement sont gardées de la même façon. Chaque analyse enregistrée garde aussi les chemins qu’elle n’a pas pu lire, jusqu’à 1&nbsp;000, pour pouvoir vous les lister.</li>
           <li><strong>Une carte des dossiers de chaque section</strong> (son index d’arborescence)&nbsp;: les noms et tailles des dossiers qu’elle a analysés, favoris et dossiers récents compris, pour que la prochaine mise à jour ne remesure que ce qui a changé. C’est la plus grosse chose que dush garde, et elle reste sur ce Mac comme le reste.</li>
           <li><strong>Réglages&nbsp;:</strong> vos choix, dont vos favoris et leurs limites.</li>
           <li><strong>Réponses d’Apple Intelligence mémorisées,</strong> avec les détails de l’élément concerné, pour ne pas poser deux fois la même question.</li>
@@ -161,9 +161,11 @@
           <li>le chemin et la taille de l’élément, et s’il s’agit d’un fichier ou d’un dossier&nbsp;;</li>
           <li>combien d’éléments il contient directement, et les noms et tailles des 10 plus gros&nbsp;;</li>
           <li>sa date de dernière modification&nbsp;;</li>
+          <li>où l’élément a été trouvé, sa part de l’analyse et ce que dush sait de ce genre d’endroit, comme un cache Xcode ou un simulateur&nbsp;;</li>
           <li>lors d’un suivi, la conversation jusqu’ici. Le modèle peut aussi demander le même compte, les mêmes noms et tailles pour un sous-dossier de cet élément.</li>
         </ul>
         <p>Ce qu’il contient et la date ont chacun un interrupteur dans Réglages › IA. Les deux sont activés au départ. Le modèle ne reçoit jamais le contenu des fichiers.</p>
+        <p>Quoi regarder en premier et Pourquoi cela a-t-il changé&nbsp;? interrogent le même modèle sur l’analyse à l’écran. dush lui donne les chemins et les tailles d’au plus 20 des éléments listés, leur part de l’analyse, ce que dush sait de ces endroits et au plus 6 courtes notes sur ses propres conclusions, comme l’élément le plus gros ou ce qui a le plus grossi. Les éléments protégés sont laissés de côté, le modèle ne reçoit jamais le contenu des fichiers et la fiche montre ce qui a été envoyé.</p>
         <p>Les éléments protégés par dush reçoivent une réponse localement et ne sont jamais donnés au modèle, même pas par leur nom dans leur dossier parent : identifiants et clés, dossiers système, iCloud Drive et dossiers personnels entiers. Vous pouvez quand même interroger un seul élément dans un dossier personnel.</p>
         <p>L’app affiche ce qui a été demandé, sous la réponse.</p>
       </section>

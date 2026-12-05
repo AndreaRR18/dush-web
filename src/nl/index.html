@@ -128,7 +128,7 @@
           <p class="label">dush voor Mac</p>
           <h2 class="heading" id="scan-title">Sleep een map erin, zie wat groot is.</h2>
           <p>Sleep een of meer mappen op het venster of het Dock-icoon, of druk op ⌘O. dush loopt ze parallel door en telt elk bestand, ook verborgen bestanden en app-bundels, terwijl je de aantallen ziet stijgen.</p>
-          <p>De navigatiekolom houdt je vaste plekken gemeten: Caches en temp, Downloads en Bureaublad, Grote bestanden, Ontwikkelaarscaches en Hele Mac. Elke sectie opent meteen op zijn laatste scan. dush werkt die pas uit zichzelf bij als die scan minstens drie dagen oud is, op de achtergrond, terwijl jij verder rondkijkt; Hele Mac wacht op jou. Een update meet alleen opnieuw wat er sinds de laatste scan is gewijzigd. Stop je terwijl je op een daarvan zit, dan opent dush daar de volgende keer.</p>
+          <p>De navigatiekolom houdt je vaste plekken gemeten: Caches en temp, Downloads en Bureaublad, Grote bestanden, Ontwikkelaarscaches en Hele Mac. Elke sectie opent meteen op zijn laatste scan. dush werkt die uit zichzelf bij, op de achtergrond, terwijl jij verder rondkijkt, zo vaak als je in Instellingen kiest: elke keer dat dush opent, als de scan een dag, drie dagen of een week oud is, of alleen als je op Scan opnieuw drukt. In het begin zijn het drie dagen; Hele Mac wacht op jou. Een update meet alleen opnieuw wat er sinds de laatste scan is gewijzigd. Stop je terwijl je op een daarvan zit, dan opent dush daar de volgende keer.</p>
           <ul class="list">
             <li><strong>Caches en temp</strong> heeft geen map nodig. Die controleert de caches en tijdelijke mappen waarin alleen spullen staan die je Mac opnieuw kan opbouwen: systeem- en app-caches, logs, de Prullenmand, npm, Yarn, pnpm, Gradle, Cargo, Go, CocoaPods, de DerivedData en DeviceSupport van Xcode, de simulatorcaches en die van VS&nbsp;Code. Mappen die er niet zijn of niet veilig zijn vallen af, en geneste mappen tellen maar één keer mee.</li>
             <li><strong>Downloads en Bureaublad</strong> houdt de twee plekken in de gaten waar bestanden zich opstapelen.</li>
@@ -137,6 +137,8 @@
             <li><strong>Scan deze map</strong> scant alleen de map die je hebt geselecteerd, met de opties van de scan waarin je zit, en zet die bij je recente mappen. Heeft dush dat de afgelopen drie dagen al gedaan, dan zie je meteen die scan. Vorige brengt je terug naar de scan waar je naar keek.</li>
             <li><strong>Tot nu toe grootste</strong>: bij een eerste scan verschijnen grote bestanden zodra ze gevonden zijn, mappen zodra ze gemeten zijn. Druk op Esc om op elk moment te stoppen.</li>
             <li><strong>Scan opnieuw</strong>, in elke sectie, werkt die meteen bij (⌘R). Updates blokkeren het venster nooit: de scans wachten op de achtergrond hun beurt af, en niets wacht op hen.</li>
+            <li><strong>Paden die niet gelezen konden worden</strong>: de banner boven de resultaten zegt hoeveel het er zijn, en <strong>Toon lijst…</strong> noemt elk pad met de reden, <q>Geen toestemming</q> of <q>Kon niet worden gelezen</q>. Toon een pad in Finder, kopieer één pad of alle. Volledige schijftoegang kan dush toestaan een deel ervan te lezen. Een opgeslagen scan bewaart zijn lijst.</li>
+            <li><strong>De vrije ruimte</strong> van de opstartschijf laat zien wanneer die is gecontroleerd en wordt opnieuw gecontroleerd als je terugkomt in dush of op ↻ klikt.</li>
             <li><strong>Jouw opties</strong>: een minimumgrootte (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB of je eigen, zoals <code>1.5 GiB</code>), alleen bestanden of mappen, sla over <code>node_modules</code>, <code>.git</code> en andere ontwikkelaarsmappen, of sluit namen en patronen uit zoals <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -185,7 +187,7 @@
       <ul class="cards cards--three">
         <li class="card" data-reveal>
           <h3 class="card__title">Lijst</h3>
-          <p>Grootste eerst, elk met zijn aandeel van het totaal. Zoek, sorteer op grootte of naam, en rechtsklik voor Toon in Finder, Kopieer pad, Geef snel weer of Vraag de AI. Niets in het menu verwijdert.</p>
+          <p>Grootste eerst, elk met zijn aandeel van het totaal. Sorteer op grootte of naam, en rechtsklik voor Toon in Finder, Kopieer pad, Geef snel weer of Vraag de AI. Niets in het menu verwijdert.</p>
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Kaart</h3>
@@ -196,7 +198,7 @@
           <p>Vergelijkt de nieuwste scan van een sectie met een van zijn laatste 10 scans. <span class="growth">Is 7,90&nbsp;GB gegroeid</span> sinds 20 sep, 18:40 uur: dit is gegroeid, dit is gekrompen en dit is nieuw.</p>
         </li>
       </ul>
-      <p class="caption center" data-reveal>Dubbelklik een rij om erin verder te gaan: een map die er nog is opent met zijn eigen scan, een bestand opent in de Finder. Vorige en Volgende in de titelbalk (⌘[ en ⌘]) lopen door de schermen die je hebt bezocht, en elk komt terug met zijn filter en zijn selectie.</p>
+      <p class="caption center" data-reveal>Dubbelklik een rij om erin verder te gaan: een map die er nog is opent met zijn eigen scan, een bestand opent in de Finder. Vorige en Volgende in de titelbalk (⌘[ en ⌘]) lopen door de schermen die je hebt bezocht, en elk komt terug met zijn selectie.</p>
     </section>
 
     <!-- AI -->
@@ -210,9 +212,11 @@
           <ul class="list">
             <li>altijd het pad, de naam, de grootte en of het een bestand of een map is;</li>
             <li>als je wilt, hoeveel items er direct in zitten, de namen en groottes van de 10 grootste, en wanneer het voor het laatst gewijzigd is;</li>
+            <li>waar het is gevonden, zijn aandeel in de scan en wat dush weet over zo'n plek, zoals een Xcode-cache of een simulator;</li>
             <li>nooit wat er in je bestanden staat.</li>
           </ul>
           <p>Wat het te horen kreeg staat onder elk antwoord. Geen server, geen account, geen sleutel. Niets verlaat je Mac.</p>
+          <p><strong>Waar eerst naar kijken</strong> (<strong>Waarom is het veranderd?</strong>, als je scans vergelijkt) vraagt hetzelfde model, op deze Mac, wat in de scan op het scherm een blik waard is: een kop en twee tot vier punten, elk een link naar zijn rij. dush berekent de conclusies en het model verwoordt ze alleen maar. De kaart laat zien wat is verstuurd en welke beschermde items buiten beschouwing zijn gelaten.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -340,7 +344,7 @@
           <dl class="promises">
             <div>
               <dt>dush verwijdert nooit je bestanden</dt>
-              <dd>Hij kijkt alleen. Iets verwijderen is altijd jouw keuze, in de Finder of de Terminal. Het enige dat dush kan verwijderen is wat het zelf heeft opgeslagen: zijn eigen scans.</dd>
+              <dd>Hij kijkt alleen. Iets verwijderen is altijd jouw keuze, in de Finder of de Terminal. Het enige dat dush kan verwijderen is wat het zelf heeft opgeslagen: zijn eigen scans. Zoek je <q>Verwijder…</q>? Dat commando legt alleen uit hoe je het zelf doet, in Finder.</dd>
             </div>
             <div>
               <dt>Geen tracking, geen profilering</dt>
@@ -359,7 +363,7 @@
               <dd>Gratis. Geen abonnementen, geen Pro-versie, geen advertenties.</dd>
             </div>
           </dl>
-          <p>Dit zijn niet zomaar woorden: de tests falen als de code ooit het netwerk bereikt, een bestand verwijdert dat niet van hem is, of een verwijderknop krijgt.</p>
+          <p>Dit zijn niet zomaar woorden: de tests falen als de code ooit het netwerk bereikt, een bestand verwijdert dat niet van hem is, of een knop krijgt die verwijdert.</p>
         </div>
         <figure class="illustration" data-reveal>
           <picture>
@@ -377,7 +381,7 @@
         <p class="label">In de Terminal</p>
         <h2 class="heading" id="cli-title">Dezelfde engine, in je shell.</h2>
         <p>dush begon als opdrachtregeltool, en dat is het nog steeds. De app en de CLI delen dezelfde engine, dus ze geven dezelfde groottes voor dezelfde map, tot op de byte nauwkeurig. Installeer het met Homebrew, dat het met Xcode 26 bouwt:</p>
-        <p>In een terminal opent <code>dush</code> zonder meer een sessie over het hele venster, met dezelfde live secties als de app, in het Engels: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, alleen gescand als je op <code>r</code> drukt), je Favorites en de laatste 10 mappen in Recent. Elke sectie opent op zijn laatste scan en werkt zichzelf, als die scan drie dagen oud is, erachter bij door alleen opnieuw te meten wat er is gewijzigd. Je kunt ook in je eigen woorden vragen: Apple Intelligence, op deze Mac, kiest het commando of antwoordt, en kan zich vergissen. Bij een item in de resultaten vraagt <code>a</code> of het veilig is om te verwijderen. Geef <code>dush</code> een pad of een optie, of stuur de uitvoer door, en het scant één keer en drukt de tabel af, zoals hieronder.</p>
+        <p>In een terminal opent <code>dush</code> zonder meer een sessie over het hele venster, met dezelfde live secties als de app, in het Engels: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, alleen gescand als je op <code>r</code> drukt), je Favorites en de laatste 10 mappen in Recent. Elke sectie opent op zijn laatste scan en werkt zichzelf erachter bij, zo vaak als je in SETTINGS kiest (in het begin drie dagen), door alleen opnieuw te meten wat er is gewijzigd. Je kunt ook in je eigen woorden vragen: Apple Intelligence, op deze Mac, kiest het commando of antwoordt, en kan zich vergissen. Bij een item in de resultaten vraagt <code>a</code> of het veilig is om te verwijderen. <code>/space</code> leest de vrije ruimte opnieuw, <code>!</code> toont de paden die een scan niet kon lezen (<code>dush --show-skipped</code> drukt ze af) en Backspace op een rij legt uit hoe je het item zelf in Finder kunt verwijderen. Geef <code>dush</code> een pad of een optie, of stuur de uitvoer door, en het scant één keer en drukt de tabel af, zoals hieronder.</p>
       </div>
 
       <div class="command" data-reveal>

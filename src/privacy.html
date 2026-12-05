@@ -84,7 +84,7 @@
           <p class="label">dush for Mac, the command line and this website</p>
           <h1 class="title" id="privacy-title">Privacy <em>Policy</em></h1>
           <p class="lead">dush for Mac collects nothing and sends nothing. This page says exactly what it reads, what it keeps and where.</p>
-          <p class="caption">Last updated <time datetime="2026-11-27">November 27, 2026</time></p>
+          <p class="caption">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -129,7 +129,7 @@
         <h2 class="doc__heading" id="keeps-title">What it keeps</h2>
         <p>dush keeps these only on this Mac, in the app's own folder. It doesn't sync or upload any of them.</p>
         <ul class="list">
-          <li><strong>Saved scans of each section:</strong> for each place in the sidebar, your favorites and recent folders included, its last 10 scans: when, and the names, paths and sizes of the biggest items found. The Large files list and the measurement of your developer caches are kept the same way.</li>
+          <li><strong>Saved scans of each section:</strong> for each place in the sidebar, your favorites and recent folders included, its last 10 scans: when, and the names, paths and sizes of the biggest items found. The Large files list and the measurement of your developer caches are kept the same way. Each saved scan also keeps the paths it couldn't read, up to 1,000, so it can list them for you.</li>
           <li><strong>A map of each section's folders</strong> (its tree index): the names and sizes of the folders it scanned, favorites and recent folders included, so the next update measures again only what changed. It's the biggest thing dush keeps, and it stays on this Mac like the rest.</li>
           <li><strong>Settings:</strong> your choices, including your favorites and their limits.</li>
           <li><strong>Remembered Apple Intelligence answers,</strong> with the details of the item each one is about, so the same question isn't asked twice.</li>
@@ -161,9 +161,11 @@
           <li>the item's path and size, and whether it's a file or a folder;</li>
           <li>how many items sit directly inside it, and the names and sizes of the 10 largest;</li>
           <li>its last-modified date;</li>
+          <li>where the item was found, its share of the scan and what dush knows about that kind of place, like an Xcode cache or a simulator;</li>
           <li>in a follow-up, the conversation so far. The model can also ask for the same count, names and sizes for a subfolder of that item.</li>
         </ul>
         <p>What sits inside and the date each have a switch in Settings › AI. Both start on. The model never gets file contents.</p>
+        <p>What to Look At First and Why Did It Change? ask the same model about the scan on screen. dush gives it the paths and sizes of up to 20 of the listed items, their share of the scan, what dush knows about those places and up to 6 short notes of its own conclusions, like the largest item or what grew most. Protected items are left out, the model never gets file contents, and the card shows what was sent.</p>
         <p>Items dush protects are answered locally and never given to the model, not even by name inside their parent folder: credentials and keys, system folders, iCloud Drive, and personal folders as a whole. You can still ask about a single item inside a personal folder.</p>
         <p>The app shows what was asked, under the answer.</p>
       </section>

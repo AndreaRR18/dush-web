@@ -128,7 +128,7 @@
           <p class="label">dush para Mac</p>
           <h2 class="heading" id="scan-title">Suelta una carpeta, mira qué pesa.</h2>
           <p>Arrastra una o más carpetas a la ventana o al icono del Dock, o pulsa ⌘O. dush las recorre en paralelo y cuenta cada archivo, incluidos los ocultos y los paquetes de apps, mientras ves subir los números.</p>
-          <p>La barra lateral mantiene medidos tus sitios de siempre: Cachés y temp, Descargas y Escritorio, Archivos grandes, Cachés de desarrollador y Mac completo. Cada uno se abre al instante con su último escaneo. dush lo actualiza por su cuenta solo cuando ese escaneo tiene al menos tres días, en segundo plano, mientras sigues mirando; Mac completo te espera. Una actualización vuelve a medir solo lo que ha cambiado desde el último escaneo. Si sales mientras estás en uno de ellos, la próxima vez dush se abre ahí.</p>
+          <p>La barra lateral mantiene medidos tus sitios de siempre: Cachés y temp, Descargas y Escritorio, Archivos grandes, Cachés de desarrollador y Mac completo. Cada uno se abre al instante con su último escaneo. dush lo actualiza por su cuenta, en segundo plano, mientras sigues mirando, con la frecuencia que elijas en Ajustes: cada vez que se abre dush, cuando el escaneo tiene un día, tres días o una semana, o solo cuando pulsas Volver a escanear. Al principio son tres días; Mac completo te espera. Una actualización vuelve a medir solo lo que ha cambiado desde el último escaneo. Si sales mientras estás en uno de ellos, la próxima vez dush se abre ahí.</p>
           <ul class="list">
             <li><strong>Cachés y temp</strong> no necesita carpeta. Comprueba las cachés y carpetas temporales que solo guardan cosas que tu Mac puede reconstruir: cachés del sistema y de apps, logs, la Papelera, npm, Yarn, pnpm, Gradle, Cargo, Go, CocoaPods, el DerivedData y el DeviceSupport de Xcode, las cachés de los simuladores y las de VS&nbsp;Code. Las carpetas que no están o no son seguras quedan fuera, y las anidadas solo se cuentan una vez.</li>
             <li><strong>Descargas y Escritorio</strong> vigila los dos sitios donde se acumulan los archivos.</li>
@@ -137,6 +137,8 @@
             <li><strong>Escanear esta carpeta</strong> escanea solo la carpeta que has seleccionado, con las opciones del escaneo en el que estás, y la añade a las carpetas recientes. Si dush ya lo hizo en los últimos tres días, ves ese escaneo al instante. Atrás te lleva al escaneo que estabas mirando.</li>
             <li><strong>Los más grandes hasta ahora</strong>: en un primer escaneo, los archivos grandes aparecen en cuanto se encuentran, las carpetas en cuanto se miden. Pulsa Esc para detenerte cuando quieras.</li>
             <li><strong>Volver a escanear</strong>, en cada sección, la pone al día ahora (⌘R). Las actualizaciones nunca bloquean la ventana: los escaneos se turnan en segundo plano y nada los espera.</li>
+            <li><strong>Rutas que no se pudieron leer</strong>: el aviso de los resultados dice cuántas son, y <strong>Mostrar lista…</strong> nombra cada una con su motivo, <q>Sin permiso</q> o <q>No se pudo leer</q>. Muestra una ruta en el Finder, copia una ruta o todas. El acceso total al disco puede permitir que dush lea algunas. Un escaneo guardado conserva su lista.</li>
+            <li><strong>El espacio libre</strong> del disco de arranque dice cuándo se comprobó, y se vuelve a comprobar cuando regresas a dush o haces clic en ↻.</li>
             <li><strong>Tus opciones</strong>: un tamaño mínimo (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB o el tuyo, como <code>1.5 GiB</code>), solo archivos o carpetas, omite <code>node_modules</code>, <code>.git</code> y otras carpetas de desarrollo, o excluye nombres y patrones como <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -185,7 +187,7 @@
       <ul class="cards cards--three">
         <li class="card" data-reveal>
           <h3 class="card__title">Lista</h3>
-          <p>De mayor a menor, cada uno con su parte del total. Busca, ordena por tamaño o nombre, y clic derecho para Mostrar en el Finder, Copiar ruta, Vista rápida o Preguntar a la IA. Nada del menú elimina.</p>
+          <p>De mayor a menor, cada uno con su parte del total. Ordena por tamaño o nombre, y clic derecho para Mostrar en el Finder, Copiar ruta, Vista rápida o Preguntar a la IA. Nada del menú elimina.</p>
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Mapa</h3>
@@ -196,7 +198,7 @@
           <p>Compara el último escaneo de una sección con uno de sus 10 últimos escaneos. <span class="growth">Ha crecido 7,90&nbsp;GB</span> desde el 20 sep, 18:40: esto es lo que ha crecido, lo que se ha reducido y lo que es nuevo.</p>
         </li>
       </ul>
-      <p class="caption center" data-reveal>Haz doble clic en una fila para seguir dentro: una carpeta que sigue ahí se abre con su propio escaneo, un archivo se abre en el Finder. Atrás y Adelante en la barra de título (⌘[ y ⌘]) recorren las pantallas que has visitado, y cada una vuelve con su filtro y su selección.</p>
+      <p class="caption center" data-reveal>Haz doble clic en una fila para seguir dentro: una carpeta que sigue ahí se abre con su propio escaneo, un archivo se abre en el Finder. Atrás y Adelante en la barra de título (⌘[ y ⌘]) recorren las pantallas que has visitado, y cada una vuelve con su selección.</p>
     </section>
 
     <!-- AI -->
@@ -210,9 +212,11 @@
           <ul class="list">
             <li>siempre su ruta, nombre, tamaño y si es un archivo o una carpeta;</li>
             <li>si quieres, cuántos elementos hay dentro directamente, los nombres y tamaños de los 10 más grandes y cuándo cambió por última vez;</li>
+            <li>dónde se encontró, su parte del escaneo y lo que dush sabe de ese tipo de sitio, como una caché de Xcode o un simulador;</li>
             <li>nunca lo que hay dentro de tus archivos.</li>
           </ul>
           <p>Lo que se le dijo se muestra bajo cada respuesta. Sin servidor, sin cuenta, sin clave. Nada sale de tu Mac.</p>
+          <p><strong>Qué mirar primero</strong> (<strong>¿Por qué ha cambiado?</strong>, cuando comparas escaneos) pregunta al mismo modelo, en este Mac, qué merece un vistazo en el escaneo que tienes en pantalla: un titular y de dos a cuatro puntos, cada uno un enlace a su fila. dush calcula las conclusiones y el modelo solo las redacta. La tarjeta dice qué se envió y qué elementos protegidos se dejaron fuera.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -340,7 +344,7 @@
           <dl class="promises">
             <div>
               <dt>dush nunca elimina tus archivos</dt>
-              <dd>Solo mira. Quitar algo siempre es tu decisión, en el Finder o en el Terminal. Lo único que dush puede quitar es lo que guardó él mismo: sus propios escaneos.</dd>
+              <dd>Solo mira. Quitar algo siempre es tu decisión, en el Finder o en el Terminal. Lo único que dush puede quitar es lo que guardó él mismo: sus propios escaneos. ¿Buscas <q>Eliminar…</q>? Ese comando solo explica cómo hacerlo tú mismo, en el Finder.</dd>
             </div>
             <div>
               <dt>Sin rastreo ni perfilado</dt>
@@ -359,7 +363,7 @@
               <dd>Gratis. Sin suscripciones, sin versión Pro, sin anuncios.</dd>
             </div>
           </dl>
-          <p>No son solo palabras: los tests fallan si el código llega alguna vez a la red, elimina un archivo que no es suyo o incluye un botón de eliminar.</p>
+          <p>No son solo palabras: los tests fallan si el código llega alguna vez a la red, elimina un archivo que no es suyo o incluye un botón que elimine.</p>
         </div>
         <figure class="illustration" data-reveal>
           <picture>
@@ -377,7 +381,7 @@
         <p class="label">En el Terminal</p>
         <h2 class="heading" id="cli-title">El mismo motor, en tu shell.</h2>
         <p>dush empezó como herramienta de línea de comandos, y lo sigue siendo. La app y la CLI comparten el mismo motor, así que dan los mismos tamaños para la misma carpeta, hasta el byte. Instálalo con Homebrew, que lo compila con Xcode 26:</p>
-        <p>En un terminal, <code>dush</code> sin nada más abre una sesión a pantalla completa con las mismas secciones en vivo que la app, en inglés: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, escaneado solo cuando pulsas <code>r</code>), tus Favorites y las 10 últimas carpetas en Recent. Cada una se abre con su último escaneo y, cuando este tiene tres días, se actualiza por detrás midiendo de nuevo solo lo que ha cambiado. También puedes preguntar con tus palabras: Apple Intelligence, en este Mac, elige el comando o responde, y puede equivocarse. Sobre un elemento de los resultados, <code>a</code> pregunta si se puede eliminar. Dale a <code>dush</code> una ruta o una opción, o redirige su salida, y escanea una vez e imprime la tabla, como abajo.</p>
+        <p>En un terminal, <code>dush</code> sin nada más abre una sesión a pantalla completa con las mismas secciones en vivo que la app, en inglés: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, escaneado solo cuando pulsas <code>r</code>), tus Favorites y las 10 últimas carpetas en Recent. Cada una se abre con su último escaneo y se actualiza por detrás con la frecuencia que elijas en SETTINGS (al principio, tres días), midiendo de nuevo solo lo que ha cambiado. También puedes preguntar con tus palabras: Apple Intelligence, en este Mac, elige el comando o responde, y puede equivocarse. Sobre un elemento de los resultados, <code>a</code> pregunta si se puede eliminar. <code>/space</code> vuelve a leer el espacio libre, <code>!</code> lista las rutas que un escaneo no pudo leer (<code>dush --show-skipped</code> las imprime) y Retroceso en una fila explica cómo eliminar el elemento tú mismo, en el Finder. Dale a <code>dush</code> una ruta o una opción, o redirige su salida, y escanea una vez e imprime la tabla, como abajo.</p>
       </div>
 
       <div class="command" data-reveal>
