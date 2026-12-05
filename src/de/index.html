@@ -128,7 +128,7 @@
           <p class="label">dush für Mac</p>
           <h2 class="heading" id="scan-title">Wirf einen Ordner rein, sieh, was groß ist.</h2>
           <p>Zieh einen oder mehrere Ordner auf das Fenster oder das Dock-Symbol oder drück ⌘O. dush geht sie parallel durch und zählt jede Datei, versteckte und App-Bundles eingeschlossen, während du zusiehst, wie die Zahlen steigen.</p>
-          <p>Die Seitenleiste hält deine üblichen Orte vermessen: Caches &amp; Temp, Downloads &amp; Schreibtisch, Große Dateien, Entwickler-Caches und Ganzer Mac. Jeder Bereich öffnet sofort mit seinem letzten Scan. Von selbst aktualisiert dush ihn erst, wenn dieser Scan mindestens drei Tage alt ist, im Hintergrund, während du dich weiter umsiehst; Ganzer Mac wartet auf dich. Ein Update misst nur das neu, was sich seit dem letzten Scan geändert hat. Beendest du dush in einem dieser Bereiche, öffnet es sich beim nächsten Mal dort.</p>
+          <p>Die Seitenleiste hält deine üblichen Orte vermessen: Caches &amp; Temp, Downloads &amp; Schreibtisch, Große Dateien, Entwickler-Caches und Ganzer Mac. Jeder Bereich öffnet sofort mit seinem letzten Scan. Von selbst aktualisiert dush ihn im Hintergrund, während du dich weiter umsiehst, so oft, wie du es in den Einstellungen wählst: bei jedem Öffnen von dush, wenn der Scan einen Tag, drei Tage oder eine Woche alt ist, oder nur, wenn du Erneut scannen drückst. Anfangs sind es drei Tage; Ganzer Mac wartet auf dich. Ein Update misst nur das neu, was sich seit dem letzten Scan geändert hat. Beendest du dush in einem dieser Bereiche, öffnet es sich beim nächsten Mal dort.</p>
           <ul class="list">
             <li><strong>Caches &amp; Temp</strong> braucht keinen Ordner. Der Scan prüft die Cache- und Temp-Ordner, in denen nur Zeug liegt, das dein Mac neu aufbauen kann: System- und App-Caches, Logs, der Papierkorb, npm, Yarn, pnpm, Gradle, Cargo, Go, CocoaPods, Xcodes DerivedData und DeviceSupport, die Simulator-Caches und die von VS&nbsp;Code. Ordner, die nicht da oder nicht sicher sind, bleiben außen vor, und verschachtelte werden nur einmal gezählt.</li>
             <li><strong>Downloads &amp; Schreibtisch</strong> behält die zwei Orte im Blick, an denen sich Dateien stapeln.</li>
@@ -137,6 +137,8 @@
             <li><strong>Diesen Ordner scannen</strong> scannt nur den Ordner, den du ausgewählt hast, mit den Optionen des Scans, in dem du bist, und nimmt ihn bei den zuletzt benutzten Ordnern auf. Hat dush das in den letzten drei Tagen schon getan, siehst du sofort diesen Scan. Zurück bringt dich zu dem Scan, den du gerade angesehen hast.</li>
             <li><strong>Bisher größte</strong>: Beim ersten Scan erscheinen große Dateien, sobald sie gefunden werden, Ordner, sobald sie gemessen sind. Drück Esc, um jederzeit zu stoppen.</li>
             <li><strong>Erneut scannen</strong> bringt jeden Bereich sofort auf den neuesten Stand (⌘R). Aktualisierungen blockieren das Fenster nie: Die Scans wechseln sich im Hintergrund ab, und nichts wartet auf sie.</li>
+            <li><strong>Pfade, die nicht gelesen werden konnten</strong>: Das Banner über den Ergebnissen nennt die Anzahl, und <strong>Liste zeigen …</strong> nennt jeden einzelnen mit seinem Grund, <q>Keine Berechtigung</q> oder <q>Konnte nicht gelesen werden</q>. Zeig einen Pfad im Finder an, kopiere einen Pfad oder alle. Festplattenvollzugriff kann dush erlauben, einen Teil davon zu lesen. Ein gesicherter Scan behält seine Liste.</li>
+            <li><strong>Freier Speicherplatz</strong> des Startvolumes sagt, wann er geprüft wurde, und wird erneut geprüft, wenn du zu dush zurückkehrst oder auf ↻ klickst.</li>
             <li><strong>Deine Optionen</strong>: eine Mindestgröße (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB oder deine eigene, wie <code>1.5 GiB</code>), nur Dateien oder Ordner, überspringe <code>node_modules</code>, <code>.git</code> und andere Entwickler-Ordner, oder schließe Namen und Muster aus wie <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -185,7 +187,7 @@
       <ul class="cards cards--three">
         <li class="card" data-reveal>
           <h3 class="card__title">Liste</h3>
-          <p>Größtes zuerst, jeweils mit seinem Anteil am Ganzen. Suche, sortiere nach Größe oder Name, und rechtsklick für Im Finder anzeigen, Pfad kopieren, Übersicht oder KI fragen. Nichts im Menü löscht.</p>
+          <p>Größtes zuerst, jeweils mit seinem Anteil am Ganzen. Sortiere nach Größe oder Name, und rechtsklick für Im Finder anzeigen, Pfad kopieren, Übersicht oder KI fragen. Nichts im Menü löscht.</p>
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Karte</h3>
@@ -196,7 +198,7 @@
           <p>Vergleicht den neuesten Scan eines Bereichs mit einem seiner letzten 10 Scans. <span class="growth">Ist um 7,90&nbsp;GB gewachsen</span> seit 20. Sept, 18:40 Uhr: hier ist, was gewachsen ist, was geschrumpft ist und was neu ist.</p>
         </li>
       </ul>
-      <p class="caption center" data-reveal>Doppelklicke eine Zeile, um weiterzugehen: ein Ordner, der noch da ist, öffnet sich mit eigenem Scan, eine Datei im Finder. Zurück und Vorwärts in der Titelleiste (⌘[ und ⌘]) gehen durch die Bildschirme, die du besucht hast, und jeder kommt mit seinem Filter und seiner Auswahl zurück.</p>
+      <p class="caption center" data-reveal>Doppelklicke eine Zeile, um weiterzugehen: ein Ordner, der noch da ist, öffnet sich mit eigenem Scan, eine Datei im Finder. Zurück und Vorwärts in der Titelleiste (⌘[ und ⌘]) gehen durch die Bildschirme, die du besucht hast, und jeder kommt mit seiner Auswahl zurück.</p>
     </section>
 
     <!-- AI -->
@@ -210,9 +212,11 @@
           <ul class="list">
             <li>immer Pfad, Name, Größe und ob es eine Datei oder ein Ordner ist;</li>
             <li>wenn du magst, wie viele Elemente direkt darin liegen, die Namen und Größen der 10 größten und wann es zuletzt geändert wurde;</li>
+            <li>wo es gefunden wurde, sein Anteil am Scan und was dush über so einen Ort weiß, etwa einen Xcode-Cache oder einen Simulator;</li>
             <li>nie, was in deinen Dateien steht.</li>
           </ul>
           <p>Was es erfährt, steht unter jeder Antwort. Kein Server, kein Account, kein Schlüssel. Nichts verlässt deinen Mac.</p>
+          <p><strong>Was zuerst ansehen</strong> (<strong>Warum hat es sich geändert?</strong>, wenn du Scans vergleichst) fragt dasselbe Modell auf diesem Mac, was im Scan auf dem Bildschirm einen Blick wert ist: eine Überschrift und zwei bis vier Punkte, jeder ein Link zu seiner Zeile. dush ermittelt die Schlussfolgerungen, das Modell formuliert sie nur. Die Karte zeigt, was gesendet wurde und welche geschützten Elemente ausgelassen wurden.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -340,7 +344,7 @@
           <dl class="promises">
             <div>
               <dt>dush löscht nie deine Dateien</dt>
-              <dd>Es schaut nur zu. Etwas zu entfernen ist immer deine Entscheidung, im Finder oder Terminal. Das Einzige, was dush entfernen kann, ist, was es selbst gesichert hat: seine eigenen Scans.</dd>
+              <dd>Es schaut nur zu. Etwas zu entfernen ist immer deine Entscheidung, im Finder oder Terminal. Das Einzige, was dush entfernen kann, ist, was es selbst gesichert hat: seine eigenen Scans. Du suchst <q>Löschen …</q>? Dieser Befehl zeigt nur, wie du es selbst im Finder erledigst.</dd>
             </div>
             <div>
               <dt>Kein Tracking, kein Profiling</dt>
@@ -359,7 +363,7 @@
               <dd>Kostenlos. Keine Abos, keine Pro-Version, keine Werbung.</dd>
             </div>
           </dl>
-          <p>Das sind nicht nur Worte: Die Tests schlagen fehl, wenn der Code je das Netzwerk erreicht, eine Datei löscht, die ihm nicht gehört, oder einen Lösch-Button bekommt.</p>
+          <p>Das sind nicht nur Worte: Die Tests schlagen fehl, wenn der Code je das Netzwerk erreicht, eine Datei löscht, die ihm nicht gehört, oder einen Button bekommt, der löscht.</p>
         </div>
         <figure class="illustration" data-reveal>
           <picture>
@@ -377,7 +381,7 @@
         <p class="label">Im Terminal</p>
         <h2 class="heading" id="cli-title">Dieselbe Engine, in deiner Shell.</h2>
         <p>dush begann als Kommandozeilen-Tool, und das ist es immer noch. App und CLI teilen dieselbe Engine, melden also für denselben Ordner dieselben Größen, bis auf das Byte genau. Installiere sie mit Homebrew, das sie mit Xcode 26 baut:</p>
-        <p>Im Terminal öffnet <code>dush</code> allein eine Vollbild-Sitzung mit denselben Live-Bereichen wie die App, auf Englisch: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, nur gescannt, wenn du <code>r</code> drückst), deine Favorites und die letzten 10 Ordner in Recent. Jeder Bereich öffnet mit seinem letzten Scan; ist der drei Tage alt, aktualisiert er sich dahinter und misst dabei nur das neu, was sich geändert hat. Du kannst auch in eigenen Worten fragen: Apple Intelligence auf diesem Mac wählt den Befehl oder antwortet, und kann sich irren. Bei einem Element in den Ergebnissen fragt <code>a</code>, ob es sicher löschbar ist. Gib <code>dush</code> einen Pfad oder eine Option, oder leite die Ausgabe um, dann scannt es einmal und gibt die Tabelle aus, wie unten.</p>
+        <p>Im Terminal öffnet <code>dush</code> allein eine Vollbild-Sitzung mit denselben Live-Bereichen wie die App, auf Englisch: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, nur gescannt, wenn du <code>r</code> drückst), deine Favorites und die letzten 10 Ordner in Recent. Jeder Bereich öffnet mit seinem letzten Scan und aktualisiert sich dahinter, so oft du es in SETTINGS wählst (anfangs alle drei Tage), und misst dabei nur das neu, was sich geändert hat. Du kannst auch in eigenen Worten fragen: Apple Intelligence auf diesem Mac wählt den Befehl oder antwortet, und kann sich irren. Bei einem Element in den Ergebnissen fragt <code>a</code>, ob es sicher löschbar ist. <code>/space</code> liest den freien Speicherplatz erneut, <code>!</code> listet die Pfade auf, die ein Scan nicht lesen konnte (<code>dush --show-skipped</code> gibt sie aus), und Rücktaste bei einer Zeile erklärt, wie du das Element selbst im Finder löschst. Gib <code>dush</code> einen Pfad oder eine Option, oder leite die Ausgabe um, dann scannt es einmal und gibt die Tabelle aus, wie unten.</p>
       </div>
 
       <div class="command" data-reveal>

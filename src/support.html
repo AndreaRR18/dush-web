@@ -126,7 +126,7 @@
 
         <h3 class="card__title">Why are some paths left out of the totals?</h3>
         <p>dush can only measure what macOS lets it read. A path it can't read is left out of the totals, and a banner on the results says how many. They're usually folders macOS keeps private, another account's files, or a file system that fails to list them, like a paired iPhone's.</p>
-        <p>Full Disk Access, in Settings › Privacy, lets dush read some of them. The banner gives only the count, because dush doesn't keep those paths.</p>
+        <p>Full Disk Access, in Settings › Privacy, lets dush read some of them. The banner's Show List… button names each one and says why. dush keeps that list with the scan, on this Mac, up to 1,000 paths. A scan saved before version 2.1 has none until you rescan it.</p>
         <p>Anything you excluded, in a scan's options or in Settings › Exclusions, is left out too.</p>
 
         <h3 class="card__title">Why doesn't Entire Mac update by itself?</h3>
@@ -134,12 +134,15 @@
         <p>Under the results, dush compares its total with the used space your disk reports. The difference is APFS snapshots, purgeable space and what dush couldn't read, such as other accounts' files. Full Disk Access, in Settings › Privacy, lets dush read some of what it couldn't.</p>
 
         <h3 class="card__title">Can I keep using dush while it scans?</h3>
-        <p>Yes. Every section opens on its last scan at once, and updates run in the background, so you can look at results, open other sections and ask Apple Intelligence in the meantime. When it opens, dush updates only the sections whose last scan is at least three days old. Scans take turns, and Entire Mac has a lane of its own, so it never holds up the others.</p>
+        <p>Yes. Every section opens on its last scan at once, and updates run in the background, so you can look at results, open other sections and ask Apple Intelligence in the meantime. When it opens, dush updates the sections whose last scan is older than you chose in Settings › General › Keeping sections up to date (three days, to start with). Scans take turns, and Entire Mac has a lane of its own, so it never holds up the others.</p>
         <p>Rescan (⌘R) brings the section on screen up to date now. Esc stops its update, and its last scan stays.</p>
 
         <h3 class="card__title">Why can an Apple Intelligence answer be wrong?</h3>
         <p>It's a small model running on your Mac, and it never sees what's inside your files. It works from details like the path, the size and a few names. So it can misjudge what an item is, and it can't know what matters to you.</p>
         <p>Take a verdict as a starting point, and look at the item yourself before you decide. The app shows what the model was told, under the answer.</p>
+
+        <h3 class="card__title">Where is the Delete button?</h3>
+        <p>dush never deletes anything, so there isn't one that does. Delete… in the Inspector, in a row's menu and in the Item menu (⌘⌫) opens a sheet instead: it says so, shows how to remove the item yourself in Finder, and offers Show in Finder. It warns you when macOS or an app relies on the item. Deleting is your step, in Finder or Terminal.</p>
 
         <h3 class="card__title">How do I clear what dush saved?</h3>
         <p>Choose Clear Saved Data… at the bottom of the sidebar or in Settings › General. dush asks first, then removes the saved scans of every section, favorites and recent folders included, along with the Large files list and the developer caches' measurement. Your files stay exactly where they are. Remembered Apple Intelligence answers, your settings and your favorites stay too.</p>

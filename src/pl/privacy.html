@@ -84,7 +84,7 @@
           <p class="label">dush na Maca, wiersz poleceń i ta strona</p>
           <h1 class="title" id="privacy-title">Polityka <em>prywatności</em></h1>
           <p class="lead">dush na Maca nic nie zbiera i nic nie wysyła. Ta strona mówi dokładnie, co czyta, co przechowuje i gdzie.</p>
-          <p class="caption">Ostatnia aktualizacja <time datetime="2026-11-27">27 listopada 2026</time></p>
+          <p class="caption">Ostatnia aktualizacja <time datetime="2026-12-05">5 grudnia 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -129,7 +129,7 @@
         <h2 class="doc__heading" id="keeps-title">Co przechowuje</h2>
         <p>dush przechowuje to tylko na tym Macu, we własnym folderze aplikacji. Niczego nie synchronizuje ani nie wysyła.</p>
         <ul class="list">
-          <li><strong>Zapisane skany każdej sekcji:</strong> dla każdego miejsca na pasku bocznym, łącznie z ulubionymi i ostatnimi folderami, jego 10 ostatnich skanów: kiedy, oraz nazwy, ścieżki i rozmiary największych znalezionych elementów. Lista dużych plików i pomiar Twoich cache deweloperskich są przechowywane tak samo.</li>
+          <li><strong>Zapisane skany każdej sekcji:</strong> dla każdego miejsca na pasku bocznym, łącznie z ulubionymi i ostatnimi folderami, jego 10 ostatnich skanów: kiedy, oraz nazwy, ścieżki i rozmiary największych znalezionych elementów. Lista dużych plików i pomiar Twoich cache deweloperskich są przechowywane tak samo. Każdy zapisany skan zachowuje też ścieżki, których nie mógł odczytać, do 1&nbsp;000, żeby móc je dla Ciebie wypisać.</li>
           <li><strong>Mapa folderów każdej sekcji</strong> (jej indeks drzewa): nazwy i rozmiary folderów, które przeskanowała, łącznie z ulubionymi i ostatnimi folderami, żeby następna aktualizacja mierzyła ponownie tylko to, co się zmieniło. To największa rzecz, jaką dush przechowuje, i zostaje na tym Macu jak reszta.</li>
           <li><strong>Ustawienia:</strong> Twoje wybory, w tym ulubione foldery i ich limity.</li>
           <li><strong>Zapamiętane odpowiedzi Apple Intelligence,</strong> ze szczegółami elementu, którego dotyczy każda, żeby nie zadawać dwa razy tego samego pytania.</li>
@@ -161,9 +161,11 @@
           <li>ścieżkę i rozmiar elementu oraz to, czy to plik, czy folder;</li>
           <li>ile elementów jest bezpośrednio w środku, oraz nazwy i rozmiary 10 największych;</li>
           <li>datę ostatniej modyfikacji;</li>
+          <li>gdzie element został znaleziony, jaki ma udział w skanie i co dush wie o takim miejscu, np. o cache Xcode albo symulatorze;</li>
           <li>przy kolejnym pytaniu, dotychczasową rozmowę. Model może też poprosić o tę samą liczbę, nazwy i rozmiary dla podfolderu tego elementu.</li>
         </ul>
         <p>To, co w środku, oraz data mają osobne przełączniki w Ustawieniach › AI. Oba są na starcie włączone. Model nigdy nie dostaje zawartości plików.</p>
+        <p>Co sprawdzić najpierw i Dlaczego to się zmieniło? pytają ten sam model o skan na ekranie. dush przekazuje mu ścieżki i rozmiary najwyżej 20 elementów z listy, ich udział w skanie, to, co dush wie o tych miejscach, oraz najwyżej 6 krótkich notatek z własnymi wnioskami, np. o największym elemencie albo o tym, co urosło najbardziej. Elementy chronione są pomijane, model nigdy nie dostaje zawartości plików, a karta pokazuje, co zostało wysłane.</p>
         <p>Elementy chronione przez dush otrzymują odpowiedź lokalnie i nigdy nie trafiają do modelu, nawet pod nazwą wewnątrz folderu nadrzędnego: dane uwierzytelniające i klucze, foldery systemowe, iCloud Drive oraz całe foldery osobiste. Możesz jednak zapytać o pojedynczy element wewnątrz folderu osobistego.</p>
         <p>Aplikacja pokazuje, o co zapytano, pod odpowiedzią.</p>
       </section>

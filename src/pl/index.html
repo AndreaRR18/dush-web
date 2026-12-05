@@ -128,7 +128,7 @@
           <p class="label">dush na Maca</p>
           <h2 class="heading" id="scan-title">Upuść folder, zobacz, co jest duże.</h2>
           <p>Przeciągnij jeden folder lub więcej na okno albo ikonę w Docku, albo naciśnij ⌘O. dush przeszukuje je równolegle i liczy każdy plik, także ukryte i pakiety aplikacji, a Ty patrzysz, jak liczby rosną.</p>
-          <p>Pasek boczny trzyma Twoje stałe miejsca zmierzone: Cache i temp, Pobrane rzeczy i Biurko, Duże pliki, Cache deweloperskie i Cały Mac. Każda sekcja otwiera się od razu na ostatnim skanie. dush sam aktualizuje ją dopiero wtedy, gdy ten skan ma co najmniej trzy dni, w tle, a Ty dalej się rozglądasz; Cały Mac czeka na Ciebie. Aktualizacja mierzy ponownie tylko to, co zmieniło się od ostatniego skanu. Jeśli zamkniesz dush na jednej z nich, następnym razem otworzy się właśnie tam.</p>
+          <p>Pasek boczny trzyma Twoje stałe miejsca zmierzone: Cache i temp, Pobrane rzeczy i Biurko, Duże pliki, Cache deweloperskie i Cały Mac. Każda sekcja otwiera się od razu na ostatnim skanie. dush sam aktualizuje ją w tle, a Ty dalej się rozglądasz, tak często, jak wybierzesz w Ustawieniach: przy każdym otwarciu dush, gdy skan ma dzień, trzy dni albo tydzień, albo tylko po naciśnięciu Skanuj ponownie. Na początku to trzy dni; Cały Mac czeka na Ciebie. Aktualizacja mierzy ponownie tylko to, co zmieniło się od ostatniego skanu. Jeśli zamkniesz dush na jednej z nich, następnym razem otworzy się właśnie tam.</p>
           <ul class="list">
             <li><strong>Cache i temp</strong> nie potrzebuje folderu. Sprawdza pamięci podręczne i foldery tymczasowe, w których jest tylko to, co Twój Mac może odbudować: pamięci podręczne systemu i aplikacji, logi, Kosz, npm, Yarn, pnpm, Gradle, Cargo, Go, CocoaPods, DerivedData i DeviceSupport Xcode'a, pamięci podręczne symulatorów oraz VS&nbsp;Code. Foldery, których nie ma albo nie są bezpieczne, są pomijane, a zagnieżdżone liczą się tylko raz.</li>
             <li><strong>Pobrane rzeczy i Biurko</strong> pilnuje dwóch miejsc, w których piętrzą się pliki.</li>
@@ -137,6 +137,8 @@
             <li><strong>Skanuj ten folder</strong> skanuje tylko wybrany folder, z opcjami skanu, w którym jesteś, i dodaje go do ostatnich folderów. Jeśli dush zrobił to w ciągu ostatnich trzech dni, od razu widzisz tamten skan. Wróć prowadzi z powrotem do skanu, który był na ekranie.</li>
             <li><strong>Największe jak dotąd</strong>: przy pierwszym skanie duże pliki pojawiają się, gdy tylko zostaną znalezione, foldery, gdy tylko zostaną zmierzone. Naciśnij Esc, aby zatrzymać w dowolnym momencie.</li>
             <li><strong>Skanuj ponownie</strong>, w każdej sekcji, od razu ją aktualizuje (⌘R). Aktualizacje nigdy nie blokują okna: skany czekają w tle na swoją kolej i nic nie czeka na nie.</li>
+            <li><strong>Ścieżki, których nie udało się odczytać</strong>: baner nad wynikami podaje, ile ich jest, a <strong>Pokaż listę…</strong> wymienia każdą z powodem, <q>Brak uprawnień</q> albo <q>Nie udało się odczytać</q>. Pokaż ścieżkę w Finderze, skopiuj jedną ścieżkę albo wszystkie. Pełny dostęp do dysku może pozwolić aplikacji dush odczytać część z nich. Zapisany skan zachowuje swoją listę.</li>
+            <li><strong>Wolne miejsce</strong> na dysku startowym pokazuje, kiedy je sprawdzono, i sprawdza się ponownie, gdy wrócisz do dush albo klikniesz ↻.</li>
             <li><strong>Twoje opcje</strong>: minimalny rozmiar (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB albo własny, na przykład <code>1.5 GiB</code>), tylko pliki lub foldery, pomiń <code>node_modules</code>, <code>.git</code> i inne foldery deweloperskie, albo wyklucz nazwy i wzorce takie jak <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -185,7 +187,7 @@
       <ul class="cards cards--three">
         <li class="card" data-reveal>
           <h3 class="card__title">Lista</h3>
-          <p>Od największego, każdy ze swoim udziałem w całości. Szukaj, sortuj po rozmiarze lub nazwie, a prawym klikiem wybierz Pokaż w Finderze, Kopiuj ścieżkę, Szybki przegląd albo Zapytaj AI. Nic w menu nie usuwa.</p>
+          <p>Od największego, każdy ze swoim udziałem w całości. Sortuj po rozmiarze lub nazwie, a prawym klikiem wybierz Pokaż w Finderze, Kopiuj ścieżkę, Szybki przegląd albo Zapytaj AI. Nic w menu nie usuwa.</p>
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Mapa</h3>
@@ -196,7 +198,7 @@
           <p>Porównuje najnowszy skan sekcji z jednym z jej 10 ostatnich skanów. <span class="growth">Urosło o 7,90&nbsp;GB</span> od 20 wrz, 18:40: oto co urosło, co się zmniejszyło i co jest nowe.</p>
         </li>
       </ul>
-      <p class="caption center" data-reveal>Kliknij dwukrotnie wiersz, żeby iść dalej: folder, który wciąż jest, otworzy się z własnym skanem, a plik w Finderze. Wróć i Dalej na pasku tytułu (⌘[ i ⌘]) przechodzą przez odwiedzone ekrany, a każdy wraca z własnym filtrem i zaznaczeniem.</p>
+      <p class="caption center" data-reveal>Kliknij dwukrotnie wiersz, żeby iść dalej: folder, który wciąż jest, otworzy się z własnym skanem, a plik w Finderze. Wróć i Dalej na pasku tytułu (⌘[ i ⌘]) przechodzą przez odwiedzone ekrany, a każdy wraca z własnym zaznaczeniem.</p>
     </section>
 
     <!-- AI -->
@@ -210,9 +212,11 @@
           <ul class="list">
             <li>zawsze jego ścieżkę, nazwę, rozmiar i to, czy to plik, czy folder;</li>
             <li>jeśli chcesz, ile elementów jest bezpośrednio w środku, nazwy i rozmiary 10 największych oraz kiedy ostatnio się zmienił;</li>
+            <li>gdzie został znaleziony, jaki ma udział w skanie i co dush wie o takim miejscu, np. o cache Xcode albo symulatorze;</li>
             <li>nigdy zawartości Twoich plików.</li>
           </ul>
           <p>To, co zostało powiedziane, pokazuje się pod każdą odpowiedzią. Bez serwera, konta czy klucza. Nic nie opuszcza Twojego Maca.</p>
+          <p><strong>Co sprawdzić najpierw</strong> (<strong>Dlaczego to się zmieniło?</strong>, gdy porównujesz skany) pyta ten sam model, na tym Macu, co w skanie na ekranie warto obejrzeć: nagłówek i od dwóch do czterech punktów, każdy jako link do swojego wiersza. dush sam wyciąga wnioski, a model tylko je formułuje. Karta mówi, co zostało wysłane i które chronione elementy pominięto.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -340,7 +344,7 @@
           <dl class="promises">
             <div>
               <dt>dush nigdy nie usuwa Twoich plików</dt>
-              <dd>Tylko patrzy. Usunięcie czegokolwiek to zawsze Twój wybór, w Finderze lub Terminalu. Jedyną rzeczą, którą dush może usunąć, jest to, co sam zapisał: własne skany.</dd>
+              <dd>Tylko patrzy. Usunięcie czegokolwiek to zawsze Twój wybór, w Finderze lub Terminalu. Jedyną rzeczą, którą dush może usunąć, jest to, co sam zapisał: własne skany. Szukasz <q>Usuń…</q>? To polecenie tylko wyjaśnia, jak zrobić to samodzielnie, w Finderze.</dd>
             </div>
             <div>
               <dt>Bez śledzenia, bez profilowania</dt>
@@ -359,7 +363,7 @@
               <dd>Darmowe. Bez subskrypcji, wersji Pro ani reklam.</dd>
             </div>
           </dl>
-          <p>To nie tylko słowa: testy zawodzą, jeśli kod kiedykolwiek dotrze do sieci, usunie plik, który do niego nie należy, albo dostanie przycisk usuwania.</p>
+          <p>To nie tylko słowa: testy zawodzą, jeśli kod kiedykolwiek dotrze do sieci, usunie plik, który do niego nie należy, albo dostanie przycisk, który usuwa.</p>
         </div>
         <figure class="illustration" data-reveal>
           <picture>
@@ -377,7 +381,7 @@
         <p class="label">W Terminalu</p>
         <h2 class="heading" id="cli-title">Ten sam silnik, w Twoim shellu.</h2>
         <p>dush zaczynał jako narzędzie wiersza poleceń i nim pozostał. Aplikacja i CLI współdzielą ten sam silnik, więc podają te same rozmiary dla tego samego folderu, co do bajta. Zainstaluj przez Homebrew, który buduje go z Xcode 26:</p>
-        <p>W terminalu samo <code>dush</code> otwiera sesję na cały ekran z tymi samymi sekcjami na żywo co aplikacja, po angielsku: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, skanowany tylko po naciśnięciu <code>r</code>), Twoje Favorites i 10 ostatnich folderów w Recent. Każda otwiera się na ostatnim skanie, a gdy ma on trzy dni, aktualizuje się w tle, mierząc ponownie tylko to, co się zmieniło. Możesz też pytać własnymi słowami: Apple Intelligence na tym Macu wybiera polecenie albo odpowiada i może się mylić. Przy elemencie w wynikach <code>a</code> pyta, czy można go bezpiecznie usunąć. Podaj <code>dush</code> ścieżkę lub opcję albo przekieruj jego wyjście, a przeskanuje raz i wypisze tabelę, jak poniżej.</p>
+        <p>W terminalu samo <code>dush</code> otwiera sesję na cały ekran z tymi samymi sekcjami na żywo co aplikacja, po angielsku: Caches &amp; Temp, Developer Caches, Large Files, Downloads &amp; Desktop, Entire Mac (<code>/entire</code>, skanowany tylko po naciśnięciu <code>r</code>), Twoje Favorites i 10 ostatnich folderów w Recent. Każda otwiera się na ostatnim skanie i aktualizuje się w tle tak często, jak wybierzesz w SETTINGS (na początku co trzy dni), mierząc ponownie tylko to, co się zmieniło. Możesz też pytać własnymi słowami: Apple Intelligence na tym Macu wybiera polecenie albo odpowiada i może się mylić. Przy elemencie w wynikach <code>a</code> pyta, czy można go bezpiecznie usunąć. <code>/space</code> odczytuje wolne miejsce jeszcze raz, <code>!</code> wypisuje ścieżki, których skan nie mógł odczytać (<code>dush --show-skipped</code> je drukuje), a Backspace przy wierszu wyjaśnia, jak samodzielnie usunąć element w Finderze. Podaj <code>dush</code> ścieżkę lub opcję albo przekieruj jego wyjście, a przeskanuje raz i wypisze tabelę, jak poniżej.</p>
       </div>
 
       <div class="command" data-reveal>
