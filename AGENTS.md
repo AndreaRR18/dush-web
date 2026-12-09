@@ -269,8 +269,8 @@ looks.
 
 ### Shapes and spacing
 
-- Radii: 4 (tile), 8 (small: code block, banner), 10 (row), 14 (card), 16 (drop zone), capsule
-  for buttons, pills and tags.
+- Radii: 2 (stamp), 4 (tile, sheet), 6 (button), 8 (small: code block, banner), 10 (row), 16 (drop zone), capsule
+  for the language and copy pills only.
 - Spacing scale: 2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 24 · 32. Page content max width
   880px, padding 32px (16px on phones).
 - Hairlines are 1px Line. A dashed 1.5px Pencil border means "a place to drop" or "protected",
@@ -296,15 +296,33 @@ a line. Text, icons and numbers stay crisp. Port `Sketch.swift` to TypeScript an
 The wobble depends only on the seed and the distance, never on the size, so outlines don't shimmer
 on resize. Shapes larger than 4000px or smaller than 2px get a plain path.
 
+On the site this is `ts/sketch.ts`: it outlines buttons, sheets, notices, tags, the pill, code
+blocks and the header's controls, draws a wobbly rule under each card and result row, and a
+tape-measure rule (a tick every `--tick-gap`) under the header. Without JavaScript the CSS borders
+stay.
+
+### Not a generic template
+
+A reviewer once said the site looked like any AI-made app. What answers it, and stays:
+
+- The label over a title is a numbered margin note: `01` in orange serif, then the label in small
+  mono capitals. No italic eyebrows.
+- Cards read as a ledger: the name in a left column, the rest beside it, a rule between entries.
+  Never a grid of identical rounded boxes.
+- Tags are rectangular stamps (radius 2, mono capitals); buttons and header controls are nearly
+  square (radius 6), sheets radius 4.
+- A marked word in a title gets an orange-wash highlighter stroke, in ink, never teal italics.
+- Result rows are numbered; share bars are hatched, like a pencil filling them in.
+
 ### Buttons
 
 | Kind | Look | Use |
 |---|---|---|
-| Prominent | Teal `#0B6E6E` capsule, white label, ink outline | The one main action of a section |
+| Prominent | Teal `#0B6E6E` box (radius 6), white label, ink outline | The one main action of a section |
 | Outline | Ink outline, no fill (orange-ink variant for Caches & Temp only) | Secondary actions |
 | Quiet | Ink outline at 45% | Minor actions |
 | Selected | Teal wash under an ink outline | The chosen option of a set (tabs, EN/IT) |
-| Theme toggle | Quiet capsule with a sun/moon icon, in the header | The visitor's light/dark choice, kept in `localStorage` |
+| Theme toggle | Quiet box with a sun/moon icon, in the header | The visitor's light/dark choice, kept in `localStorage` |
 
 Labels are verb + object, Title Case in English: *Copy Command*, *Show on Codeberg*.
 

@@ -139,6 +139,32 @@ code {
   border-bottom-color: var(--line);
 }
 
+/* With JavaScript, sketch.ts draws a tape-measure rule under the header instead of the hairline. */
+html.js .header {
+  border-bottom: 0;
+}
+
+.header__ruler {
+  display: block;
+  max-width: calc(var(--page-width) + 2 * var(--space-12));
+  margin: 0 auto;
+  padding: 0 var(--space-12);
+  color: var(--pencil);
+}
+
+.header__ruler svg {
+  display: block;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .header__ruler {
+    padding: 0 var(--space-8);
+  }
+}
+
 .header__inner {
   display: flex;
   align-items: center;
@@ -199,7 +225,7 @@ code {
   gap: var(--space-3);
   padding: var(--space-2) var(--space-4);
   border: var(--hairline) solid var(--line);
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-button);
   color: var(--graphite);
   list-style: none;
   cursor: pointer;
@@ -228,7 +254,6 @@ code {
   background: var(--sheet);
   border: var(--hairline) solid var(--line);
   border-radius: var(--radius-small);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 16%, transparent);
 }
 
 .lang__menu a {
@@ -260,7 +285,7 @@ code {
   height: 2.1rem;
   padding: 0;
   border: var(--hairline) solid var(--line);
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-button);
   background: transparent;
   color: var(--graphite);
   font-size: 0.9375rem;
@@ -303,7 +328,21 @@ html.js .theme-toggle {
 
 .title em,
 .heading em {
-  color: var(--teal-ink);
+  position: relative;
+  z-index: 0;
+  font-style: normal;
+}
+
+/* A word marked by hand: an orange wash laid off register under it, like a highlighter. */
+.title em::before,
+.heading em::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% -0.12em 0.04em -0.04em;
+  background: var(--orange-wash);
+  border-radius: 38% 12% 46% 8% / 52% 30% 64% 22%;
+  transform: rotate(-1.2deg);
 }
 
 .heading {
@@ -323,6 +362,34 @@ html.js .theme-toggle {
   font-family: var(--font-serif);
   font-style: italic;
   color: var(--graphite);
+}
+
+/* The label over a title is a numbered margin note, as in a notebook: 01, 02, 03… */
+main {
+  counter-reset: part;
+}
+
+.label:is(:has(+ .title), :has(+ .heading)) {
+  counter-increment: part;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.label:is(:has(+ .title), :has(+ .heading))::before {
+  content: counter(part, decimal-leading-zero);
+  color: var(--orange-ink);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
 }
 
 .caption {
@@ -445,7 +512,7 @@ html.js .theme-toggle {
   padding: var(--space-3) var(--space-8);
   background: var(--sheet);
   border: var(--hairline) solid var(--outline-quiet);
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-tile);
   font-family: var(--font-serif);
   font-style: italic;
 }
@@ -456,7 +523,7 @@ html.js .theme-toggle {
   padding: var(--space-11);
   background: var(--sheet);
   border: var(--hairline) solid var(--outline);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-tile);
 }
 
 @media (max-width: 600px) {
@@ -465,41 +532,63 @@ html.js .theme-toggle {
   }
 }
 
+/* Cards read as a ledger: one entry per line, the name in the margin column, the rest beside it,
+   a hand-drawn rule between entries. No boxes in a grid. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-7);
   margin-top: var(--space-12);
   padding: 0;
   list-style: none;
-}
-
-.cards--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 760px) {
-  .cards--three {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  border-top: 1.2px solid var(--outline);
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  padding: var(--space-8);
-  background: var(--sheet);
-  border: var(--hairline) solid var(--outline);
-  border-radius: var(--radius-card);
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0 var(--space-11);
+  align-content: start;
+  padding: var(--space-9) 0 var(--space-8);
+  border-bottom: var(--hairline) solid var(--line);
   font-size: 0.9375rem;
+}
+
+.card > * {
+  grid-column: 2;
+}
+
+.card > * + * {
+  margin-top: var(--space-4);
+}
+
+.card > .card__title + * {
+  margin-top: 0;
+}
+
+.card > .card__title {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card > .card__title {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .card > * {
+    grid-column: 1;
+  }
 }
 
 .card__title {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.25;
 }
 
@@ -507,14 +596,13 @@ html.js .theme-toggle {
   display: block;
   margin-top: auto;
   padding: var(--space-3) var(--space-5);
-  background: var(--paper);
-  border: var(--hairline) solid var(--line);
-  border-radius: var(--radius-small);
+  justify-self: start;
+  background: var(--shelf);
+  border-radius: var(--radius-tile);
   overflow-wrap: anywhere;
 }
 
 .quote {
-  margin-top: auto;
   font-family: var(--font-serif);
   font-style: italic;
   color: var(--graphite);
@@ -547,7 +635,7 @@ html.js .theme-toggle {
 .composition__part {
   flex: var(--share) 1 0;
   border: var(--hairline) solid var(--outline);
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-stamp);
 }
 
 .composition__part--teal {
@@ -569,6 +657,7 @@ html.js .theme-toggle {
 }
 
 .rows {
+  counter-reset: row;
   margin-top: var(--space-8);
   padding: 0;
   list-style: none;
@@ -576,15 +665,25 @@ html.js .theme-toggle {
 }
 
 .row {
+  counter-increment: row;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
   grid-template-areas:
-    "name size"
-    "path share";
+    "rank name size"
+    "rank path share";
   gap: var(--space-1) var(--space-8);
   align-items: center;
   padding: var(--space-5) 0;
   border-bottom: var(--hairline) solid var(--line);
+}
+
+.row::before {
+  content: counter(row) ".";
+  grid-area: rank;
+  align-self: start;
+  color: var(--graphite);
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
 }
 
 .row__name {
@@ -619,18 +718,17 @@ html.js .theme-toggle {
   grid-area: share;
   display: block;
   width: 96px;
-  height: 5px;
+  height: 6px;
   overflow: hidden;
-  background: var(--line);
-  border-radius: var(--radius-capsule);
+  border-bottom: var(--hairline) solid var(--line);
 }
 
 .share__fill {
   display: block;
   width: calc(var(--share) * 100%);
   height: 100%;
-  background: var(--teal-ink);
-  border-radius: inherit;
+  /* Hatching, as a pencil fills a bar by hand */
+  background: repeating-linear-gradient(-50deg, var(--teal-ink) 0 1.2px, transparent 1.2px 3.5px);
   transform-origin: left center;
   transition: transform var(--duration-fill) var(--ease-out);
 }
@@ -722,7 +820,7 @@ html.js .theme-toggle {
   padding: var(--space-5) var(--space-6);
   background: var(--sheet);
   border: var(--hairline) solid var(--line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-tile);
   font-size: 0.875rem;
 }
 
@@ -731,18 +829,22 @@ html.js .theme-toggle {
   color: var(--teal-ink);
 }
 
-/* Tags: capsules with an icon, in the color of their meaning */
+/* Tags: rubber stamps with an icon, in the color of their meaning */
 
 .tag {
   display: inline-flex;
   align-self: flex-start;
+  justify-self: start;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-1) var(--space-5);
+  padding: var(--space-1) var(--space-4);
   border: var(--hairline) solid currentColor;
-  border-radius: var(--radius-capsule);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  border-radius: var(--radius-stamp);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .tag--teal {
@@ -903,7 +1005,7 @@ html.js .theme-toggle {
   font-size: 0.9375rem;
 }
 
-/* Buttons: capsules, verb + object labels */
+/* Buttons: hand-drawn, nearly square boxes, verb + object labels */
 
 .button {
   display: inline-flex;
@@ -911,7 +1013,7 @@ html.js .theme-toggle {
   gap: var(--space-3);
   padding: var(--space-4) var(--space-9);
   border: 1.3px solid var(--ink);
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-button);
   background: transparent;
   color: var(--ink);
   font: 500 0.9375rem/1.2 var(--font-sans);
@@ -973,4 +1075,64 @@ html.js .theme-toggle {
   .is-waiting .composition {
     transform: none;
   }
+}
+
+/* Hand-drawn outlines (sketch.ts). With JavaScript, an element in this list loses its CSS border
+   and gets an SVG outline drawn in two passes, like a pen going over a line. Without it, the CSS
+   border stays. */
+
+.is-sketched {
+  position: relative;
+}
+
+html.js .is-sketched {
+  border-color: transparent;
+}
+
+.sketch {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--sketch-color, var(--outline));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sketch__pen {
+  stroke-width: 1.2px;
+}
+
+.sketch__echo {
+  stroke-width: 0.6px;
+  opacity: 0.35;
+}
+
+.button {
+  --sketch-color: var(--ink);
+}
+
+.button--quiet,
+.lang__current,
+.theme-toggle {
+  --sketch-color: var(--outline-quiet);
+}
+
+.tag {
+  --sketch-color: currentColor;
+}
+
+.notice {
+  --sketch-color: var(--line);
+}
+
+.card .sketch,
+.row .sketch {
+  stroke: var(--line);
+}
+
+.header__ruler path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
 }
