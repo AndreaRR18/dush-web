@@ -47,6 +47,17 @@ Actions: `.button` (`--prominent` `--quiet`) `.actions` `.command` `.code`. Long
 `.doc__part` `.doc__heading`. Frame: `.header` `.nav` `.lang` `.theme-toggle` `.footer` `.closing`.
 Elements opt into motion with `data-reveal`, and a count-up with `data-count` (+ `data-decimals`).
 
+Outlines are drawn by hand by `ts/sketch.ts` (the port of `Sketch.swift`): buttons, sheets,
+notices, tags, the pill, code blocks and the header's controls get a two-pass SVG outline, cards and
+result rows a wobbly rule underneath, and the header a tape-measure rule. A new outlined component
+goes in its `OUTLINED` or `RULED` list; its CSS border stays as the no-JavaScript fallback.
+
+What keeps the site from looking generic: the label over a title is a numbered margin note
+(`01 · DEVELOPER CACHES`), not an italic eyebrow; cards read as a ledger (name in the left column,
+a rule between entries), never a grid of identical rounded boxes; tags are rectangular stamps,
+buttons nearly square; a marked word in a title gets an orange-wash highlighter stroke, never teal
+italics. Keep to these when adding a section.
+
 A new component gets a BEM-style name (`.block__element`, `.block--modifier`), is built from
 tokens, and sits next to its relatives in `site.css` under a comment saying what it is.
 
@@ -70,8 +81,7 @@ grep -nE '#[0-9A-Fa-f]{3,8}\b|rgba?\(|hsl\(' src/css/site.css
 grep -nE 'box-shadow|text-shadow|filter:|gradient\(|!important' src/css/site.css
 grep -rn 'style="' src --include='*.html' | grep -v -- '--share'
 # Expected matches: the hatching `repeating-linear-gradient` (the one allowed texture) and the
-# white label of the prominent button. The language menu's `box-shadow` is a known deviation
-# from "no drop shadows": replace it with a hairline when that menu is next touched.
+# white label of the prominent button.
 # 2. A red hue or a third color slips in (brand colors only in the logo and icon)
 grep -rniE '#(f00|ff0000|e53|d32f2f)|red' src/css
 ```
