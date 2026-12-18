@@ -126,7 +126,7 @@
 
         <h3 class="card__title">Porque é que alguns caminhos faltam nos totais?</h3>
         <p>O dush só pode medir o que o macOS lhe deixa ler. Um caminho que não consegue ler fica de fora dos totais, e um aviso nos resultados diz quantos são. Costumam ser pastas que o macOS mantém privadas, ficheiros de outra conta, ou um sistema de ficheiros que falha ao listá-los, como o de um iPhone emparelhado.</p>
-        <p>O acesso completo ao disco, em Definições › Privacidade, deixa o dush ler alguns deles. O aviso dá apenas a contagem, porque o dush não guarda esses caminhos.</p>
+        <p>O acesso completo ao disco, em Definições › Privacidade, deixa o dush ler alguns deles. O botão Mostrar lista… do aviso nomeia cada um e diz porquê. O dush guarda essa lista com a análise, neste Mac, até 1&nbsp;000 caminhos. Uma análise guardada antes da versão 2.1 não a tem até a analisar novamente.</p>
         <p>Tudo o que excluiu, nas opções de uma análise ou em Definições › Exclusões, também fica de fora.</p>
 
         <h3 class="card__title">Porque é que o Mac inteiro não se atualiza sozinho?</h3>
@@ -134,12 +134,15 @@
         <p>Por baixo dos resultados, o dush compara o seu total com o espaço ocupado que o disco indica. A diferença são instantâneos APFS, espaço purgável e o que o dush não conseguiu ler, como os ficheiros de outras contas. O acesso completo ao disco, em Definições › Privacidade, deixa o dush ler parte disso.</p>
 
         <h3 class="card__title">Posso continuar a usar o dush enquanto ele analisa?</h3>
-        <p>Sim. Cada secção abre logo na última análise e as atualizações correm em segundo plano, por isso entretanto pode ver resultados, abrir outras secções e perguntar à Apple Intelligence. Ao abrir, o dush atualiza apenas as secções cuja última análise tem pelo menos três dias. As análises esperam a sua vez, e o Mac inteiro tem uma via própria, para nunca atrasar as outras.</p>
+        <p>Sim. Cada secção abre logo na última análise e as atualizações correm em segundo plano, por isso entretanto pode ver resultados, abrir outras secções e perguntar à Apple Intelligence. Ao abrir, o dush atualiza as secções cuja última análise é mais antiga do que escolheu em Definições › Geral › Manter as secções atualizadas (no início, três dias). As análises esperam a sua vez, e o Mac inteiro tem uma via própria, para nunca atrasar as outras.</p>
         <p>Analisar novamente (⌘R) atualiza já a secção que está no ecrã. Esc para a atualização, e a última análise fica.</p>
 
         <h3 class="card__title">Porque é que uma resposta da Apple Intelligence pode estar errada?</h3>
         <p>É um modelo pequeno a correr no seu Mac, e nunca vê o que está dentro dos seus ficheiros. Trabalha com detalhes como o caminho, o tamanho e alguns nomes. Por isso pode ajuizar mal o que é um elemento, e não sabe o que lhe importa a si.</p>
         <p>Tome um parecer como ponto de partida, e olhe para o elemento por si antes de decidir. A app mostra o que foi dito ao modelo, debaixo da resposta.</p>
+
+        <h3 class="card__title">Onde está o botão Apagar?</h3>
+        <p>O dush nunca elimina nada, por isso não há um botão que o faça. Em vez disso, Apagar… no inspetor, no menu de uma linha e no menu Elemento (⌘⌫) abre uma folha: di-lo, mostra como remover o elemento por si no Finder e oferece Mostrar no Finder. Avisa quando o macOS ou uma app dependem do elemento. Eliminar é um passo seu, no Finder ou no Terminal.</p>
 
         <h3 class="card__title">Como limpo o que o dush guardou?</h3>
         <p>Escolha Limpar dados guardados… na parte inferior da barra lateral ou em Definições › Geral. O dush pergunta primeiro e depois remove as análises guardadas de todas as secções, incluindo favoritos e pastas recentes, bem como a lista de ficheiros grandes e a medição das caches de programador. Os seus ficheiros ficam exatamente onde estão. As respostas memorizadas da Apple Intelligence, as suas definições e os seus favoritos também ficam.</p>

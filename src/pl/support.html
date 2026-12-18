@@ -126,7 +126,7 @@
 
         <h3 class="card__title">Dlaczego niektórych ścieżek nie ma w sumach?</h3>
         <p>dush może mierzyć tylko to, co macOS pozwala mu czytać. Ścieżka, której nie może odczytać, nie trafia do sum, a baner przy wynikach podaje, ile ich jest. To zazwyczaj foldery prywatne dla macOS, pliki innego konta albo system plików, który nie potrafi ich wypisać, jak w sparowanym iPhonie.</p>
-        <p>Pełny dostęp do dysku, w Ustawieniach › Prywatność, pozwala dush przeczytać część z nich. Baner podaje tylko liczbę, bo dush nie przechowuje tych ścieżek.</p>
+        <p>Pełny dostęp do dysku, w Ustawieniach › Prywatność, pozwala dush przeczytać część z nich. Przycisk Pokaż listę… na banerze wymienia każdą ścieżkę i podaje powód. dush przechowuje tę listę razem ze skanem, na tym Macu, do 1&nbsp;000 ścieżek. Skan zapisany przed wersją 2.1 jej nie ma, dopóki nie przeskanujesz go ponownie.</p>
         <p>Wszystko, co wykluczyłeś, w opcjach skanu albo w Ustawieniach › Wykluczenia, też nie trafia do sum.</p>
 
         <h3 class="card__title">Dlaczego Cały Mac nie aktualizuje się sam?</h3>
@@ -134,12 +134,15 @@
         <p>Pod wynikami dush porównuje swoją sumę z zajętym miejscem, które podaje dysk. Różnica to migawki APFS, miejsce do odzyskania i to, czego dush nie mógł odczytać, na przykład pliki innych kont. Pełny dostęp do dysku, w Ustawieniach › Prywatność, pozwala dush przeczytać część z tego.</p>
 
         <h3 class="card__title">Czy mogę dalej korzystać z dush, gdy skanuje?</h3>
-        <p>Tak. Każda sekcja otwiera się od razu na ostatnim skanie, a aktualizacje idą w tle, więc w międzyczasie możesz przeglądać wyniki, otwierać inne sekcje i pytać Apple Intelligence. Przy otwarciu dush aktualizuje tylko te sekcje, których ostatni skan ma co najmniej trzy dni. Skany czekają na swoją kolej, a Cały Mac ma osobny tor, więc nigdy nie wstrzymuje pozostałych.</p>
+        <p>Tak. Każda sekcja otwiera się od razu na ostatnim skanie, a aktualizacje idą w tle, więc w międzyczasie możesz przeglądać wyniki, otwierać inne sekcje i pytać Apple Intelligence. Przy otwarciu dush aktualizuje te sekcje, których ostatni skan jest starszy, niż wybierzesz w Ustawieniach › Ogólne › Aktualizowanie sekcji (na początku trzy dni). Skany czekają na swoją kolej, a Cały Mac ma osobny tor, więc nigdy nie wstrzymuje pozostałych.</p>
         <p>Skanuj ponownie (⌘R) od razu aktualizuje sekcję na ekranie. Esc zatrzymuje jej aktualizację, a ostatni skan zostaje.</p>
 
         <h3 class="card__title">Dlaczego odpowiedź Apple Intelligence może być błędna?</h3>
         <p>To mały model działający na Twoim Macu, i nigdy nie widzi zawartości Twoich plików. Pracuje na podstawie szczegółów takich jak ścieżka, rozmiar i kilka nazw. Może więc źle ocenić, czym jest element, i nie wie, co jest dla Ciebie ważne.</p>
         <p>Potraktuj werdykt jako punkt wyjścia i sam obejrzyj element, zanim zdecydujesz. Aplikacja pokazuje, co powiedziano modelowi, pod odpowiedzią.</p>
+
+        <h3 class="card__title">Gdzie jest przycisk Usuń?</h3>
+        <p>dush nigdy nic nie usuwa, więc takiego przycisku nie ma. Zamiast tego Usuń… w Inspektorze, w menu wiersza i w menu Element (⌘⌫) otwiera arkusz: mówi to wprost, pokazuje, jak samodzielnie usunąć element w Finderze, i oferuje Pokaż w Finderze. Ostrzega, gdy macOS lub aplikacja korzysta z tego elementu. Usunięcie to Twój krok, w Finderze lub Terminalu.</p>
 
         <h3 class="card__title">Jak wyczyścić to, co zapisał dush?</h3>
         <p>Wybierz Wyczyść zapisane dane… na dole paska bocznego albo w Ustawieniach › Ogólne. dush najpierw pyta, a potem usuwa zapisane skany wszystkich sekcji, łącznie z ulubionymi i ostatnimi folderami, a także listę dużych plików i pomiar cache deweloperskich. Twoje pliki zostają dokładnie tam, gdzie były. Zapamiętane odpowiedzi Apple Intelligence, Twoje ustawienia i ulubione foldery też zostają.</p>

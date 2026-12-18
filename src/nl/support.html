@@ -126,7 +126,7 @@
 
         <h3 class="card__title">Waarom ontbreken sommige paden in de totalen?</h3>
         <p>dush kan alleen meten wat macOS het laat lezen. Een pad dat het niet kan lezen ontbreekt in de totalen, en een banner bij de resultaten zegt hoeveel het er zijn. Het zijn meestal mappen die macOS privé houdt, bestanden van een ander account, of een bestandssysteem dat ze niet kan lijsten, zoals dat van een gekoppelde iPhone.</p>
-        <p>Volledige schijftoegang, in Instellingen › Privacy, laat dush er een paar lezen. De banner geeft alleen het aantal, want dush bewaart die paden niet.</p>
+        <p>Volledige schijftoegang, in Instellingen › Privacy, laat dush er een paar lezen. De knop Toon lijst… in de banner noemt elk pad en zegt waarom. dush bewaart die lijst bij de scan, op deze Mac, tot 1.000 paden. Een scan die vóór versie 2.1 is opgeslagen, heeft er geen tot je hem opnieuw scant.</p>
         <p>Alles wat je hebt uitgesloten, in de opties van een scan of in Instellingen › Uitsluitingen, ontbreekt ook.</p>
 
         <h3 class="card__title">Waarom werkt Hele Mac zichzelf niet bij?</h3>
@@ -134,12 +134,15 @@
         <p>Onder de resultaten vergelijkt dush zijn totaal met de gebruikte ruimte die je schijf meldt. Het verschil zijn APFS-snapshots, opschoonbare ruimte en wat dush niet kon lezen, zoals bestanden van andere accounts. Volledige schijftoegang, in Instellingen › Privacy, laat dush een deel daarvan lezen.</p>
 
         <h3 class="card__title">Kan ik dush blijven gebruiken terwijl het scant?</h3>
-        <p>Ja. Elke sectie opent meteen op zijn laatste scan en updates lopen op de achtergrond, dus intussen kun je resultaten bekijken, andere secties openen en Apple Intelligence iets vragen. Bij het openen werkt dush alleen de secties bij waarvan de laatste scan minstens drie dagen oud is. De scans wachten hun beurt af, en Hele Mac heeft een eigen baan, zodat hij de rest nooit ophoudt.</p>
+        <p>Ja. Elke sectie opent meteen op zijn laatste scan en updates lopen op de achtergrond, dus intussen kun je resultaten bekijken, andere secties openen en Apple Intelligence iets vragen. Bij het openen werkt dush de secties bij waarvan de laatste scan ouder is dan wat je hebt gekozen in Instellingen › Algemeen › Secties up-to-date houden (in het begin drie dagen). De scans wachten hun beurt af, en Hele Mac heeft een eigen baan, zodat hij de rest nooit ophoudt.</p>
         <p>Scan opnieuw (⌘R) werkt de sectie op het scherm meteen bij. Esc stopt de update, en de laatste scan blijft.</p>
 
         <h3 class="card__title">Waarom kan een Apple Intelligence-antwoord fout zijn?</h3>
         <p>Het is een klein model dat op je Mac draait, en het ziet nooit wat er in je bestanden staat. Het werkt met details zoals het pad, de grootte en een paar namen. Daarom kan het een item verkeerd inschatten, en het kan niet weten wat jij belangrijk vindt.</p>
         <p>Neem een oordeel als uitgangspunt en bekijk het item zelf voordat je beslist. De app toont wat het model te horen kreeg, onder het antwoord.</p>
+
+        <h3 class="card__title">Waar is de knop Verwijder?</h3>
+        <p>dush verwijdert nooit iets, dus er is geen knop die dat doet. Verwijder… in het infovenster, in het menu van een rij en in het menu Item (⌘⌫) opent in plaats daarvan een blad: het zegt dat, laat zien hoe je het item zelf in Finder verwijdert en biedt Toon in Finder aan. Het waarschuwt je als macOS of een app het item nodig heeft. Verwijderen is jouw stap, in Finder of Terminal.</p>
 
         <h3 class="card__title">Hoe wis ik wat dush heeft opgeslagen?</h3>
         <p>Kies Wis opgeslagen gegevens… onderaan de navigatiekolom of in Instellingen › Algemeen. dush vraagt het eerst en verwijdert dan de opgeslagen scans van elke sectie, ook die van favorieten en recente mappen, samen met de lijst met grote bestanden en de meting van de ontwikkelaarscaches. Je bestanden blijven precies waar ze zijn. Onthouden antwoorden van Apple Intelligence, je instellingen en je favorieten blijven ook.</p>

@@ -84,7 +84,7 @@
           <p class="label">dush per Mac, la riga di comando e questo sito</p>
           <h1 class="title" id="privacy-title">Informativa sulla <em>privacy</em></h1>
           <p class="lead">dush per Mac non raccoglie nulla e non invia nulla. Questa pagina dice esattamente cosa legge, cosa conserva e dove.</p>
-          <p class="caption">Ultimo aggiornamento <time datetime="2026-11-27">27 novembre 2026</time></p>
+          <p class="caption">Ultimo aggiornamento <time datetime="2026-12-05">5 dicembre 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -129,7 +129,7 @@
         <h2 class="doc__heading" id="keeps-title">Cosa conserva</h2>
         <p>dush conserva queste cose solo su questo Mac, nella cartella propria dell'app. Non sincronizza né carica nulla.</p>
         <ul class="list">
-          <li><strong>Scansioni salvate di ogni sezione:</strong> per ogni posto della barra laterale, preferiti e cartelle recenti compresi, le sue ultime 10 scansioni: quando, e nomi, percorsi e dimensioni dei più grandi elementi trovati. L'elenco dei file di grandi dimensioni e la misura delle tue cache di sviluppo sono conservati allo stesso modo.</li>
+          <li><strong>Scansioni salvate di ogni sezione:</strong> per ogni posto della barra laterale, preferiti e cartelle recenti compresi, le sue ultime 10 scansioni: quando, e nomi, percorsi e dimensioni dei più grandi elementi trovati. L'elenco dei file di grandi dimensioni e la misura delle tue cache di sviluppo sono conservati allo stesso modo. Ogni scansione salvata conserva anche i percorsi che non ha potuto leggere, fino a 1.000, per poterteli elencare.</li>
           <li><strong>Una mappa delle cartelle di ogni sezione</strong> (il suo indice ad albero): i nomi e le dimensioni delle cartelle che ha scansionato, preferiti e cartelle recenti compresi, così il prossimo aggiornamento misura di nuovo solo ciò che è cambiato. È la cosa più grande che dush conserva, e resta su questo Mac come il resto.</li>
           <li><strong>Impostazioni:</strong> le tue scelte, inclusi i preferiti e i loro limiti.</li>
           <li><strong>Risposte di Apple Intelligence ricordate,</strong> con i dettagli dell'elemento a cui si riferiscono, così la stessa domanda non viene fatta due volte.</li>
@@ -161,9 +161,11 @@
           <li>percorso e dimensione dell'elemento, e se è un file o una cartella;</li>
           <li>quanti elementi contiene direttamente, e nomi e dimensioni dei 10 più grandi;</li>
           <li>la sua data di ultima modifica;</li>
+          <li>dove è stato trovato l'elemento, la sua quota della scansione e cosa sa dush di quel tipo di posto, come una cache di Xcode o un simulatore;</li>
           <li>in un follow-up, la conversazione finora. Il modello può anche chiedere lo stesso conteggio, nomi e dimensioni per una sottocartella di quell'elemento.</li>
         </ul>
         <p>Cosa contiene e la data hanno ognuna un interruttore in Impostazioni › AI. Entrambi partono attivi. Il modello non riceve mai i contenuti dei file.</p>
+        <p>Cosa guardare prima e Perché è cambiato? interrogano lo stesso modello sulla scansione che hai davanti. dush gli dà percorsi e dimensioni di al massimo 20 degli elementi elencati, la loro quota della scansione, cosa sa dush di quei posti e al massimo 6 brevi note con le sue conclusioni, come l'elemento più grande o ciò che è cresciuto di più. Gli elementi protetti restano fuori, il modello non riceve mai i contenuti dei file e la scheda mostra cosa è stato inviato.</p>
         <p>Gli elementi che dush protegge ricevono risposta in locale e non vengono mai dati al modello, nemmeno per nome dentro la cartella che li contiene: credenziali e chiavi, cartelle di sistema, iCloud Drive e intere cartelle personali. Puoi comunque chiedere di un singolo elemento dentro una cartella personale.</p>
         <p>L'app mostra cosa è stato chiesto, sotto la risposta.</p>
       </section>
