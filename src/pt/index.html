@@ -139,6 +139,7 @@
             <li><strong>Analisar novamente</strong>, em cada secção, atualiza-a já (⌘R). As atualizações nunca bloqueiam a janela: as análises esperam a sua vez em segundo plano, e nada espera por elas.</li>
             <li><strong>Caminhos que não foi possível ler</strong>: o aviso por cima dos resultados diz quantos são, e <strong>Mostrar lista…</strong> nomeia cada um com o seu motivo, <q>Sem permissão</q> ou <q>Não foi possível ler</q>. Mostre um caminho no Finder, copie um caminho ou todos. O acesso completo ao disco pode deixar o dush ler alguns deles. Uma análise guardada mantém a sua lista.</li>
             <li><strong>O espaço livre</strong> do disco de arranque diz quando foi verificado e volta a verificar-se quando regressa ao dush ou clica em ↻.</li>
+            <li><strong>Histórico do espaço</strong> (⇧⌘H) mostra cerca de quanto espaço foi libertado desde a análise mais antiga de que o dush se lembra, o espaço ocupado no seu disco dia a dia, as pastas que voltam a crescer e as que continuam a crescer. É uma estimativa, e o dush di-lo.</li>
             <li><strong>As suas opções</strong>: um tamanho mínimo (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB ou o seu próprio, como <code>1.5 GiB</code>), apenas ficheiros ou pastas, salte <code>node_modules</code>, <code>.git</code> e outras pastas de programação, ou exclua nomes e padrões como <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>O que lhe foi dito aparece debaixo de cada resposta. Sem servidor, sem conta, sem chave. Nada sai do seu Mac.</p>
           <p><strong>O que ver primeiro</strong> (<strong>Porque mudou?</strong>, quando compara análises) pergunta ao mesmo modelo, neste Mac, o que merece uma vista de olhos na análise que tem no ecrã: um título e dois a quatro pontos, cada um uma ligação para a sua linha. O dush calcula as conclusões e o modelo só as redige. O cartão diz o que foi enviado e que elementos protegidos ficaram de fora.</p>
+          <p><strong>Pesquisa por significado</strong> (⌘F), nos resultados e em Ficheiros grandes: <q>filmes</q> encontra <code>IMG_4417.MOV</code>. O dush lê as palavras sozinho. Só quando não conhece uma, e depois de uma breve pausa na escrita, pergunta ao mesmo modelo, neste Mac, e transmite-lhe apenas as palavras que escreveu. O que escreve nunca é guardado.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Recentes</h3>
-          <p>As últimas 10 pastas que analisou, a partir de Nova análise ou entrando nelas a partir de uma análise, a um clique na barra lateral. Esquecer esta secção tira as análises guardadas de uma secção, e Limpar dados guardados… as de todas.</p>
+          <p>As últimas 10 pastas que analisou, a partir de Nova análise ou entrando nelas a partir de uma análise, a um clique na barra lateral. Esquecer esta secção tira as análises guardadas de uma secção, e Limpar dados guardados… as de todas e o histórico do espaço.</p>
           <p class="quote">Análises guardadas esquecidas. Os seus ficheiros não foram tocados.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>O dush nunca elimina os seus ficheiros</dt>
-              <dd>Só olha. Remover algo é sempre decisão sua, no Finder ou no Terminal. A única coisa que o dush pode remover é o que guardou ele próprio: as suas análises. Procura <q>Apagar…</q>? Esse comando só explica como o fazer por si, no Finder.</dd>
+              <dd>Só olha. Remover algo é sempre decisão sua, no Finder ou no Terminal. A única coisa que o dush pode remover é o que guardou ele próprio: as suas análises e o histórico do espaço. Procura <q>Apagar…</q>? Esse comando só explica como o fazer por si, no Finder.</dd>
             </div>
             <div>
               <dt>Sem seguimento, sem criação de perfis</dt>

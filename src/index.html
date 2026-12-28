@@ -139,6 +139,7 @@
             <li><strong>Rescan</strong>, in every section, brings it up to date now (⌘R). Updates never block the window: scans take turns in the background, and nothing waits for them.</li>
             <li><strong>Paths that couldn't be read</strong>: the banner on the results says how many, and <strong>Show List…</strong> names each one with its reason, <q>No permission</q> or <q>Couldn't be read</q>. Show a path in Finder, copy one path or all of them. Full Disk Access may let dush read some of them. A saved scan keeps its list.</li>
             <li><strong>Free space</strong> on the startup disk says when it was checked, and checks again when you come back to dush or click ↻.</li>
+            <li><strong>Space history</strong> (⇧⌘H) shows about how much space was freed since the oldest scan dush remembers, the space used on your disk day by day, the folders that grow back and the ones that keep growing. It's an estimate, and it says so.</li>
             <li><strong>Your options</strong>: a minimum size (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB or your own, like <code>1.5 GiB</code>), files or folders only, skip <code>node_modules</code>, <code>.git</code> and other developer folders, or exclude names and patterns like <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>What it was told is shown under every answer. No server, no account, no key. Nothing leaves your Mac.</p>
           <p><strong>What to Look At First</strong> (<strong>Why Did It Change?</strong>, when you compare scans) asks the same model, on this Mac, what in the scan on screen deserves a look: a headline and two to four items, each a link to its row. dush works out the conclusions and the model only words them. The card says what was sent, and which protected items were left out.</p>
+          <p><strong>Search by meaning</strong> (⌘F), in the results and in Large files: <q>movies</q> finds <code>IMG_4417.MOV</code>. dush reads the words by itself. Only when it doesn't know one does it ask the same model, on this Mac, after a short pause in your typing, and it passes on nothing but the words you typed. What you type is never saved.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Recent</h3>
-          <p>The last 10 folders you scanned, from New Scan or by going into them from a scan, one click away in the sidebar. Forget This Section lets go of one section's saved scans, Clear Saved Data… of all of them.</p>
+          <p>The last 10 folders you scanned, from New Scan or by going into them from a scan, one click away in the sidebar. Forget This Section lets go of one section's saved scans, Clear Saved Data… of all of them, and of the Space history.</p>
           <p class="quote">Saved scans forgotten. Your files weren't touched.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush never deletes your files</dt>
-              <dd>It only looks. Removing something is always your call, in Finder or Terminal. The one thing dush can remove is what it saved itself: its own scans. Looking for <q>Delete…</q>? That command only explains how to do it yourself, in Finder.</dd>
+              <dd>It only looks. Removing something is always your call, in Finder or Terminal. The one thing dush can remove is what it saved itself: its own scans and the Space history. Looking for <q>Delete…</q>? That command only explains how to do it yourself, in Finder.</dd>
             </div>
             <div>
               <dt>No tracking, no profiling</dt>

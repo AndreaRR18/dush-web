@@ -139,6 +139,7 @@
             <li><strong>Erneut scannen</strong> bringt jeden Bereich sofort auf den neuesten Stand (⌘R). Aktualisierungen blockieren das Fenster nie: Die Scans wechseln sich im Hintergrund ab, und nichts wartet auf sie.</li>
             <li><strong>Pfade, die nicht gelesen werden konnten</strong>: Das Banner über den Ergebnissen nennt die Anzahl, und <strong>Liste zeigen …</strong> nennt jeden einzelnen mit seinem Grund, <q>Keine Berechtigung</q> oder <q>Konnte nicht gelesen werden</q>. Zeig einen Pfad im Finder an, kopiere einen Pfad oder alle. Festplattenvollzugriff kann dush erlauben, einen Teil davon zu lesen. Ein gesicherter Scan behält seine Liste.</li>
             <li><strong>Freier Speicherplatz</strong> des Startvolumes sagt, wann er geprüft wurde, und wird erneut geprüft, wenn du zu dush zurückkehrst oder auf ↻ klickst.</li>
+            <li><strong>Der Speicherverlauf</strong> (⇧⌘H) zeigt, etwa wie viel Platz seit dem ältesten Scan, den dush kennt, frei geworden ist, den belegten Speicher Tag für Tag, die Ordner, die nachwachsen, und die, die immer weiter wachsen. Es ist eine Schätzung, und das steht auch da.</li>
             <li><strong>Deine Optionen</strong>: eine Mindestgröße (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB oder deine eigene, wie <code>1.5 GiB</code>), nur Dateien oder Ordner, überspringe <code>node_modules</code>, <code>.git</code> und andere Entwickler-Ordner, oder schließe Namen und Muster aus wie <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>Was es erfährt, steht unter jeder Antwort. Kein Server, kein Account, kein Schlüssel. Nichts verlässt deinen Mac.</p>
           <p><strong>Was zuerst ansehen</strong> (<strong>Warum hat es sich geändert?</strong>, wenn du Scans vergleichst) fragt dasselbe Modell auf diesem Mac, was im Scan auf dem Bildschirm einen Blick wert ist: eine Überschrift und zwei bis vier Punkte, jeder ein Link zu seiner Zeile. dush ermittelt die Schlussfolgerungen, das Modell formuliert sie nur. Die Karte zeigt, was gesendet wurde und welche geschützten Elemente ausgelassen wurden.</p>
+          <p><strong>Suche nach Bedeutung</strong> (⌘F), in den Ergebnissen und in „Große Dateien“: <q>Filme</q> findet <code>IMG_4417.MOV</code>. dush liest die Wörter selbst. Nur wenn es eines nicht kennt, fragt es nach einer kurzen Tipppause dasselbe Modell auf diesem Mac und gibt nichts als deine eingegebenen Wörter weiter. Was du eingibst, wird nie gesichert.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Zuletzt benutzt</h3>
-          <p>Die letzten 10 Ordner, die du gescannt hast, über „Neuer Scan“ oder aus einem Scan heraus, einen Klick entfernt in der Seitenleiste. „Diesen Bereich vergessen“ entfernt die gesicherten Scans eines Bereichs, „Gesicherte Daten entfernen …“ die aller Bereiche.</p>
+          <p>Die letzten 10 Ordner, die du gescannt hast, über „Neuer Scan“ oder aus einem Scan heraus, einen Klick entfernt in der Seitenleiste. „Diesen Bereich vergessen“ entfernt die gesicherten Scans eines Bereichs, „Gesicherte Daten entfernen …“ die aller Bereiche und den Speicherverlauf.</p>
           <p class="quote">Gesicherte Scans vergessen. Deine Dateien wurden nicht angetastet.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush löscht nie deine Dateien</dt>
-              <dd>Es schaut nur zu. Etwas zu entfernen ist immer deine Entscheidung, im Finder oder Terminal. Das Einzige, was dush entfernen kann, ist, was es selbst gesichert hat: seine eigenen Scans. Du suchst <q>Löschen …</q>? Dieser Befehl zeigt nur, wie du es selbst im Finder erledigst.</dd>
+              <dd>Es schaut nur zu. Etwas zu entfernen ist immer deine Entscheidung, im Finder oder Terminal. Das Einzige, was dush entfernen kann, ist, was es selbst gesichert hat: seine eigenen Scans und den Speicherverlauf. Du suchst <q>Löschen …</q>? Dieser Befehl zeigt nur, wie du es selbst im Finder erledigst.</dd>
             </div>
             <div>
               <dt>Kein Tracking, kein Profiling</dt>

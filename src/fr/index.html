@@ -139,6 +139,7 @@
             <li><strong>Réanalyser</strong>, dans chaque section, la met à jour tout de suite (⌘R). Les mises à jour ne bloquent jamais la fenêtre&nbsp;: les analyses passent chacune à leur tour en arrière-plan, et rien ne les attend.</li>
             <li><strong>Chemins qui n’ont pas pu être lus</strong>&nbsp;: la bannière sur les résultats dit combien ils sont, et <strong>Afficher la liste…</strong> nomme chacun avec sa raison, <q>Accès refusé</q> ou <q>Lecture impossible</q>. Affichez un chemin dans le Finder, copiez un chemin ou tous. L’accès complet au disque peut permettre à dush d’en lire une partie. Une analyse enregistrée garde sa liste.</li>
             <li><strong>L’espace libre</strong> du disque de démarrage indique quand il a été vérifié, et se vérifie à nouveau quand vous revenez dans dush ou cliquez sur ↻.</li>
+            <li><strong>L’historique de l’espace</strong> (⇧⌘H) montre environ combien d’espace a été libéré depuis la plus ancienne analyse dont dush se souvient, l’espace utilisé sur votre disque jour après jour, les dossiers qui regrossissent et ceux qui continuent de grossir. C’est une estimation, et dush le dit.</li>
             <li><strong>Vos options</strong>&nbsp;: une taille minimale (100&nbsp;Mo, 512&nbsp;Mo, 1&nbsp;Go, 5&nbsp;Go ou la vôtre, comme <code>1.5 GiB</code>), fichiers ou dossiers uniquement, ignorez <code>node_modules</code>, <code>.git</code> et autres dossiers de développement, ou excluez des noms et motifs comme <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>Ce qu’on lui a dit est affiché sous chaque réponse. Aucun serveur, aucun compte, aucune clé. Rien ne quitte votre Mac.</p>
           <p><strong>Quoi regarder en premier</strong> (<strong>Pourquoi cela a-t-il changé&nbsp;?</strong>, quand vous comparez des analyses) interroge le même modèle, sur ce Mac, pour savoir ce qui mérite un coup d’œil dans l’analyse à l’écran&nbsp;: un titre et deux à quatre points, chacun un lien vers sa ligne. dush calcule les conclusions et le modèle ne fait que les formuler. La fiche dit ce qui a été envoyé et quels éléments protégés ont été laissés de côté.</p>
+          <p><strong>Recherche par le sens</strong> (⌘F), dans les résultats et dans Fichiers volumineux&nbsp;: <q>films</q> trouve <code>IMG_4417.MOV</code>. dush lit les mots lui-même. Seulement quand il n’en connaît pas un, et après une courte pause dans votre saisie, il interroge le même modèle, sur ce Mac, et ne lui transmet que les mots que vous avez saisis. Ce que vous saisissez n’est jamais enregistré.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Récents</h3>
-          <p>Les 10 derniers dossiers analysés, depuis Nouvelle analyse ou en y entrant depuis une analyse, à un clic dans la barre latérale. Oublier cette section retire les analyses enregistrées d’une section, Vider les données enregistrées… celles de toutes.</p>
+          <p>Les 10 derniers dossiers analysés, depuis Nouvelle analyse ou en y entrant depuis une analyse, à un clic dans la barre latérale. Oublier cette section retire les analyses enregistrées d’une section, Vider les données enregistrées… celles de toutes et l’historique de l’espace.</p>
           <p class="quote">Analyses enregistrées oubliées. Vos fichiers n’ont pas été touchés.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush ne supprime jamais vos fichiers</dt>
-              <dd>Il ne fait que regarder. Retirer quelque chose est toujours votre décision, dans le Finder ou le Terminal. La seule chose que dush puisse retirer, c’est ce qu’il a enregistré lui-même&nbsp;: ses propres analyses. Vous cherchez <q>Supprimer…</q>&nbsp;? Cette commande explique seulement comment le faire vous-même, dans le Finder.</dd>
+              <dd>Il ne fait que regarder. Retirer quelque chose est toujours votre décision, dans le Finder ou le Terminal. La seule chose que dush puisse retirer, c’est ce qu’il a enregistré lui-même&nbsp;: ses propres analyses et l’historique de l’espace. Vous cherchez <q>Supprimer…</q>&nbsp;? Cette commande explique seulement comment le faire vous-même, dans le Finder.</dd>
             </div>
             <div>
               <dt>Aucun traçage, aucun profilage</dt>

@@ -139,6 +139,7 @@
             <li><strong>Riscansiona</strong>, in ogni sezione, la aggiorna subito (⌘R). Gli aggiornamenti non bloccano mai la finestra: le scansioni fanno a turno in background, e niente le aspetta.</li>
             <li><strong>Percorsi che non è stato possibile leggere</strong>: il banner sui risultati dice quanti sono, e <strong>Mostra elenco…</strong> nomina ognuno con il suo motivo, <q>Nessun permesso</q> o <q>Lettura non riuscita</q>. Mostra un percorso nel Finder, copia un percorso o tutti. L'accesso completo al disco potrebbe permettere a dush di leggerne una parte. Una scansione salvata conserva il suo elenco.</li>
             <li><strong>Lo spazio libero</strong> del disco di avvio dice quando è stato controllato e si ricontrolla quando torni su dush o fai clic su ↻.</li>
+            <li><strong>Cronologia spazio</strong> (⇧⌘H) mostra circa quanto spazio è stato liberato dalla scansione più vecchia che dush ricorda, lo spazio occupato sul disco giorno per giorno, le cartelle che ricrescono e quelle che continuano a crescere. È una stima, e lo dice.</li>
             <li><strong>Le tue opzioni</strong>: una dimensione minima (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB o una tua, come <code>1.5 GiB</code>), solo file o cartelle, salta <code>node_modules</code>, <code>.git</code> e altre cartelle di sviluppo, oppure escludi nomi e pattern come <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>Cosa gli è stato detto appare sotto ogni risposta. Nessun server, nessun account, nessuna chiave. Nulla lascia il tuo Mac.</p>
           <p><strong>Cosa guardare prima</strong> (<strong>Perché è cambiato?</strong>, quando confronti le scansioni) chiede allo stesso modello, su questo Mac, cosa merita un'occhiata nella scansione che hai davanti: un titolo e da due a quattro punti, ognuno un link alla sua riga. dush calcola le conclusioni e il modello le formula soltanto. La scheda dice cosa è stato inviato e quali elementi protetti sono stati lasciati fuori.</p>
+          <p><strong>Ricerca per significato</strong> (⌘F), nei risultati e in File di grandi dimensioni: <q>film</q> trova <code>IMG_4417.MOV</code>. dush legge le parole da solo. Solo quando non ne conosce una, e dopo una breve pausa mentre scrivi, chiede allo stesso modello, su questo Mac, e gli passa soltanto le parole che hai scritto. Quello che scrivi non viene mai salvato.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Recenti</h3>
-          <p>Le ultime 10 cartelle che hai scansionato, da Nuova scansione o entrandoci da una scansione, a un clic nella barra laterale. Dimentica questa sezione toglie le scansioni salvate di una sezione, Svuota dati salvati… quelle di tutte.</p>
+          <p>Le ultime 10 cartelle che hai scansionato, da Nuova scansione o entrandoci da una scansione, a un clic nella barra laterale. Dimentica questa sezione toglie le scansioni salvate di una sezione, Svuota dati salvati… quelle di tutte e la cronologia dello spazio.</p>
           <p class="quote">Scansioni salvate dimenticate. I tuoi file non sono stati toccati.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush non elimina mai i tuoi file</dt>
-              <dd>Guarda solo. Rimuovere qualcosa è sempre una tua scelta, nel Finder o nel Terminale. L'unica cosa che dush può rimuovere è ciò che ha salvato lui stesso: le sue scansioni. Cerchi <q>Elimina…</q>? Quel comando spiega soltanto come farlo tu, nel Finder.</dd>
+              <dd>Guarda solo. Rimuovere qualcosa è sempre una tua scelta, nel Finder o nel Terminale. L'unica cosa che dush può rimuovere è ciò che ha salvato lui stesso: le sue scansioni e la cronologia dello spazio. Cerchi <q>Elimina…</q>? Quel comando spiega soltanto come farlo tu, nel Finder.</dd>
             </div>
             <div>
               <dt>Nessun tracciamento, nessun profilo</dt>
