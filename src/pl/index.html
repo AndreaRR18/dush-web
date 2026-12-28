@@ -139,6 +139,7 @@
             <li><strong>Skanuj ponownie</strong>, w każdej sekcji, od razu ją aktualizuje (⌘R). Aktualizacje nigdy nie blokują okna: skany czekają w tle na swoją kolej i nic nie czeka na nie.</li>
             <li><strong>Ścieżki, których nie udało się odczytać</strong>: baner nad wynikami podaje, ile ich jest, a <strong>Pokaż listę…</strong> wymienia każdą z powodem, <q>Brak uprawnień</q> albo <q>Nie udało się odczytać</q>. Pokaż ścieżkę w Finderze, skopiuj jedną ścieżkę albo wszystkie. Pełny dostęp do dysku może pozwolić aplikacji dush odczytać część z nich. Zapisany skan zachowuje swoją listę.</li>
             <li><strong>Wolne miejsce</strong> na dysku startowym pokazuje, kiedy je sprawdzono, i sprawdza się ponownie, gdy wrócisz do dush albo klikniesz ↻.</li>
+            <li><strong>Historia miejsca</strong> (⇧⌘H) pokazuje, ile mniej więcej miejsca zwolniło się od najstarszego skanu, który dush pamięta, zajęte miejsce na dysku dzień po dniu, foldery, które odrastają, i te, które wciąż rosną. To szacunek i dush o tym mówi.</li>
             <li><strong>Twoje opcje</strong>: minimalny rozmiar (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB albo własny, na przykład <code>1.5 GiB</code>), tylko pliki lub foldery, pomiń <code>node_modules</code>, <code>.git</code> i inne foldery deweloperskie, albo wyklucz nazwy i wzorce takie jak <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>To, co zostało powiedziane, pokazuje się pod każdą odpowiedzią. Bez serwera, konta czy klucza. Nic nie opuszcza Twojego Maca.</p>
           <p><strong>Co sprawdzić najpierw</strong> (<strong>Dlaczego to się zmieniło?</strong>, gdy porównujesz skany) pyta ten sam model, na tym Macu, co w skanie na ekranie warto obejrzeć: nagłówek i od dwóch do czterech punktów, każdy jako link do swojego wiersza. dush sam wyciąga wnioski, a model tylko je formułuje. Karta mówi, co zostało wysłane i które chronione elementy pominięto.</p>
+          <p><strong>Wyszukiwanie według znaczenia</strong> (⌘F), w wynikach i w Dużych plikach: <q>filmy</q> znajdzie <code>IMG_4417.MOV</code>. dush sam odczytuje słowa. Tylko gdy któregoś nie zna, po krótkiej przerwie w pisaniu pyta ten sam model, na tym Macu, i przekazuje mu wyłącznie wpisane przez Ciebie słowa. To, co wpisujesz, nigdy nie jest zapisywane.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Ostatnie</h3>
-          <p>10 ostatnich skanowanych folderów, z Nowego skanu albo przez wejście do nich ze skanu, jedno kliknięcie dalej na pasku bocznym. Zapomnij o tej sekcji czyści zapisane skany jednej sekcji, a Wyczyść zapisane dane… wszystkich.</p>
+          <p>10 ostatnich skanowanych folderów, z Nowego skanu albo przez wejście do nich ze skanu, jedno kliknięcie dalej na pasku bocznym. Zapomnij o tej sekcji czyści zapisane skany jednej sekcji, a Wyczyść zapisane dane… wszystkich oraz historię miejsca.</p>
           <p class="quote">Zapisane skany zapomniane. Twoje pliki pozostały nietknięte.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush nigdy nie usuwa Twoich plików</dt>
-              <dd>Tylko patrzy. Usunięcie czegokolwiek to zawsze Twój wybór, w Finderze lub Terminalu. Jedyną rzeczą, którą dush może usunąć, jest to, co sam zapisał: własne skany. Szukasz <q>Usuń…</q>? To polecenie tylko wyjaśnia, jak zrobić to samodzielnie, w Finderze.</dd>
+              <dd>Tylko patrzy. Usunięcie czegokolwiek to zawsze Twój wybór, w Finderze lub Terminalu. Jedyną rzeczą, którą dush może usunąć, jest to, co sam zapisał: własne skany i historia miejsca. Szukasz <q>Usuń…</q>? To polecenie tylko wyjaśnia, jak zrobić to samodzielnie, w Finderze.</dd>
             </div>
             <div>
               <dt>Bez śledzenia, bez profilowania</dt>

@@ -84,7 +84,7 @@
           <p class="label">dush voor Mac, de opdrachtregel en deze website</p>
           <h1 class="title" id="privacy-title">Privacy<em>verklaring</em></h1>
           <p class="lead">dush voor Mac verzamelt niets en stuurt niets. Deze pagina zegt precies wat het leest, wat het bewaart en waar.</p>
-          <p class="caption">Laatst bijgewerkt <time datetime="2026-12-05">5 december 2026</time></p>
+          <p class="caption">Laatst bijgewerkt <time datetime="2026-12-28">28 december 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Opgeslagen scans van elke sectie:</strong> voor elke plek in de navigatiekolom, favorieten en recente mappen inbegrepen, de laatste 10 scans: wanneer, en de namen, paden en groottes van de grootste gevonden items. De lijst met grote bestanden en de meting van je ontwikkelaarscaches worden op dezelfde manier bewaard. Elke opgeslagen scan bewaart ook de paden die hij niet kon lezen, tot 1.000, zodat hij ze voor je kan opsommen.</li>
           <li><strong>Een kaart van de mappen van elke sectie</strong> (zijn boomindex): de namen en groottes van de mappen die hij heeft gescand, favorieten en recente mappen inbegrepen, zodat de volgende update alleen opnieuw meet wat er is gewijzigd. Het is het grootste dat dush bewaart, en het blijft op deze Mac zoals de rest.</li>
+          <li><strong>De ruimtegeschiedenis:</strong> de paden van hoogstens 400 plekken die dush heeft gescand, met hun groottes, de datums en de namen die je had uitgesloten; hoogstens de laatste 1.000 keer dat een ervan kleiner werd: het pad, de datum en hoeveel; en de gebruikte ruimte op je opstartschijf, één keer per dag. De geschiedenis gaat langer mee dan de opgeslagen scans waaruit ze is opgebouwd, en kan dus ook na Vergeet deze sectie nog het pad van een map bevatten.</li>
           <li><strong>Instellingen:</strong> je keuzes, inclusief je favorieten en hun limieten.</li>
           <li><strong>Onthouden antwoorden van Apple Intelligence,</strong>  met de details van het item waar het over gaat, zodat dezelfde vraag niet twee keer gesteld wordt.</li>
           <li><strong>Een alleen-lezen bladwijzer</strong> van de schijftoegang die je gaf, zodat je die niet opnieuw hoeft te geven.</li>
         </ul>
-        <p>Vergeet deze sectie, in het menu van een sectie, verwijdert de opgeslagen scans van die sectie en zijn mappenkaart; een favoriet blijft een favoriet. Verwijder uit favorieten en Verwijder uit recent halen een map uit de navigatiekolom, met zijn opgeslagen scans en zijn kaart. Wis opgeslagen gegevens…, onderaan de navigatiekolom en in Instellingen › Algemeen, verwijdert de opgeslagen scans en mappenkaarten van elke sectie, de lijst met grote bestanden en de meting van de ontwikkelaarscaches. Geen van alle raakt je bestanden aan, en onthouden antwoorden, instellingen en je favorieten blijven.</p>
+        <p>Vergeet deze sectie, in het menu van een sectie, verwijdert de opgeslagen scans van die sectie en zijn mappenkaart; een favoriet blijft een favoriet. Verwijder uit favorieten en Verwijder uit recent halen een map uit de navigatiekolom, met zijn opgeslagen scans en zijn kaart. Deze drie laten de ruimtegeschiedenis zoals ze is. Wis opgeslagen gegevens…, onderaan de navigatiekolom en in Instellingen › Algemeen, verwijdert de opgeslagen scans en mappenkaarten van elke sectie, de lijst met grote bestanden en de meting van de ontwikkelaarscaches, en maakt de ruimtegeschiedenis leeg, die dan opnieuw begint. Geen van alle raakt je bestanden aan, en onthouden antwoorden, instellingen en je favorieten blijven.</p>
         <p>Nog drie dingen om te weten:</p>
         <ul class="list">
           <li>De scanengine schrijft tellingen en tijden naar het eigen log van macOS op je Mac. Paden en namen verschijnen daar als <code>&lt;private&gt;</code>, en dush stuurt dat log nergens heen.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence werkt alleen wanneer je het over een item vraagt, en draait op je Mac. dush geeft het on-device model:</p>
+        <p>Apple Intelligence draait op je Mac. dush schakelt het model in wanneer jij iets vraagt, over een item of over de scan op het scherm. In één geval doet dush dat uit zichzelf: bij een zoekopdracht met woorden die het niet kent, zoals verderop beschreven. Over een item geeft dush het on-device model:</p>
         <ul class="list">
           <li>het pad en de grootte van het item, en of het een bestand of een map is;</li>
           <li>hoeveel items er direct in zitten, en de namen en groottes van de 10 grootste;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>Wat erin zit en de datum hebben elk een schakelaar in Instellingen › AI. Beide staan aan bij de start. Het model krijgt nooit bestandsinhoud.</p>
         <p>Waar eerst naar kijken en Waarom is het veranderd? vragen hetzelfde model naar de scan op het scherm. dush geeft het de paden en groottes van maximaal 20 van de getoonde items, hun aandeel in de scan, wat dush over die plekken weet en maximaal 6 korte notities met zijn eigen conclusies, zoals het grootste item of wat het meest is gegroeid. Beschermde items blijven buiten beeld, het model krijgt nooit bestandsinhoud en de kaart laat zien wat is verstuurd.</p>
+        <p>De zoekfunctie in de resultaten en in Grote bestanden vindt items op betekenis. dush leest de woorden eerst zelf. Alleen als het sommige niet kent, vraagt het na een korte pauze in het typen het model, zonder dat je ergens op drukt. Het model krijgt alleen de woorden die je typte, niets over je bestanden, en een regel onder het zoekveld zegt dat ook. Wat je typt, wordt nooit opgeslagen.</p>
         <p>Items die dush beschermt worden lokaal beantwoord en nooit aan het model gegeven, zelfs niet bij naam in hun bovenliggende map: inloggegevens en sleutels, systeemmappen, iCloud Drive en hele persoonlijke mappen. Je kunt nog steeds naar één los item in een persoonlijke map vragen.</p>
         <p>De app toont wat er gevraagd is, onder het antwoord.</p>
       </section>

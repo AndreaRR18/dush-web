@@ -139,6 +139,7 @@
             <li><strong>Volver a escanear</strong>, en cada sección, la pone al día ahora (⌘R). Las actualizaciones nunca bloquean la ventana: los escaneos se turnan en segundo plano y nada los espera.</li>
             <li><strong>Rutas que no se pudieron leer</strong>: el aviso de los resultados dice cuántas son, y <strong>Mostrar lista…</strong> nombra cada una con su motivo, <q>Sin permiso</q> o <q>No se pudo leer</q>. Muestra una ruta en el Finder, copia una ruta o todas. El acceso total al disco puede permitir que dush lea algunas. Un escaneo guardado conserva su lista.</li>
             <li><strong>El espacio libre</strong> del disco de arranque dice cuándo se comprobó, y se vuelve a comprobar cuando regresas a dush o haces clic en ↻.</li>
+            <li><strong>El historial de espacio</strong> (⇧⌘H) muestra cuánto espacio se ha liberado, más o menos, desde el escaneo más antiguo que dush recuerda, el espacio ocupado en tu disco día a día, las carpetas que vuelven a crecer y las que siguen creciendo. Es una estimación, y así lo indica.</li>
             <li><strong>Tus opciones</strong>: un tamaño mínimo (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB o el tuyo, como <code>1.5 GiB</code>), solo archivos o carpetas, omite <code>node_modules</code>, <code>.git</code> y otras carpetas de desarrollo, o excluye nombres y patrones como <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>Lo que se le dijo se muestra bajo cada respuesta. Sin servidor, sin cuenta, sin clave. Nada sale de tu Mac.</p>
           <p><strong>Qué mirar primero</strong> (<strong>¿Por qué ha cambiado?</strong>, cuando comparas escaneos) pregunta al mismo modelo, en este Mac, qué merece un vistazo en el escaneo que tienes en pantalla: un titular y de dos a cuatro puntos, cada uno un enlace a su fila. dush calcula las conclusiones y el modelo solo las redacta. La tarjeta dice qué se envió y qué elementos protegidos se dejaron fuera.</p>
+          <p><strong>Búsqueda por significado</strong> (⌘F), en los resultados y en Archivos grandes: <q>películas</q> encuentra <code>IMG_4417.MOV</code>. dush interpreta las palabras por sí solo. Solo cuando no conoce una, y tras una breve pausa al escribir, pregunta al mismo modelo, en este Mac, y no le pasa más que las palabras que has escrito. Lo que escribes nunca se guarda.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Recientes</h3>
-          <p>Las 10 últimas carpetas que escaneaste, desde Nuevo escaneo o entrando en ellas desde un escaneo, a un clic en la barra lateral. Olvidar esta sección quita los escaneos guardados de una sección, y Vaciar datos guardados… los de todas.</p>
+          <p>Las 10 últimas carpetas que escaneaste, desde Nuevo escaneo o entrando en ellas desde un escaneo, a un clic en la barra lateral. Olvidar esta sección quita los escaneos guardados de una sección, y Vaciar datos guardados… los de todas y el historial de espacio.</p>
           <p class="quote">Escaneos guardados olvidados. Tus archivos no se han tocado.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush nunca elimina tus archivos</dt>
-              <dd>Solo mira. Quitar algo siempre es tu decisión, en el Finder o en el Terminal. Lo único que dush puede quitar es lo que guardó él mismo: sus propios escaneos. ¿Buscas <q>Eliminar…</q>? Ese comando solo explica cómo hacerlo tú mismo, en el Finder.</dd>
+              <dd>Solo mira. Quitar algo siempre es tu decisión, en el Finder o en el Terminal. Lo único que dush puede quitar es lo que guardó él mismo: sus propios escaneos y el historial de espacio. ¿Buscas <q>Eliminar…</q>? Ese comando solo explica cómo hacerlo tú mismo, en el Finder.</dd>
             </div>
             <div>
               <dt>Sin rastreo ni perfilado</dt>

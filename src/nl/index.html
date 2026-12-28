@@ -139,6 +139,7 @@
             <li><strong>Scan opnieuw</strong>, in elke sectie, werkt die meteen bij (⌘R). Updates blokkeren het venster nooit: de scans wachten op de achtergrond hun beurt af, en niets wacht op hen.</li>
             <li><strong>Paden die niet gelezen konden worden</strong>: de banner boven de resultaten zegt hoeveel het er zijn, en <strong>Toon lijst…</strong> noemt elk pad met de reden, <q>Geen toestemming</q> of <q>Kon niet worden gelezen</q>. Toon een pad in Finder, kopieer één pad of alle. Volledige schijftoegang kan dush toestaan een deel ervan te lezen. Een opgeslagen scan bewaart zijn lijst.</li>
             <li><strong>De vrije ruimte</strong> van de opstartschijf laat zien wanneer die is gecontroleerd en wordt opnieuw gecontroleerd als je terugkomt in dush of op ↻ klikt.</li>
+            <li><strong>Ruimtegeschiedenis</strong> (⇧⌘H) laat zien hoeveel ruimte er ongeveer is vrijgekomen sinds de oudste scan die dush onthoudt, de gebruikte ruimte op je schijf van dag tot dag, de mappen die teruggroeien en de mappen die blijven groeien. Het is een schatting, en dat staat erbij.</li>
             <li><strong>Jouw opties</strong>: een minimumgrootte (100&nbsp;MB, 512&nbsp;MB, 1&nbsp;GB, 5&nbsp;GB of je eigen, zoals <code>1.5 GiB</code>), alleen bestanden of mappen, sla over <code>node_modules</code>, <code>.git</code> en andere ontwikkelaarsmappen, of sluit namen en patronen uit zoals <code>*.xcarchive</code>.</li>
           </ul>
         </div>
@@ -217,6 +218,7 @@
           </ul>
           <p>Wat het te horen kreeg staat onder elk antwoord. Geen server, geen account, geen sleutel. Niets verlaat je Mac.</p>
           <p><strong>Waar eerst naar kijken</strong> (<strong>Waarom is het veranderd?</strong>, als je scans vergelijkt) vraagt hetzelfde model, op deze Mac, wat in de scan op het scherm een blik waard is: een kop en twee tot vier punten, elk een link naar zijn rij. dush berekent de conclusies en het model verwoordt ze alleen maar. De kaart laat zien wat is verstuurd en welke beschermde items buiten beschouwing zijn gelaten.</p>
+          <p><strong>Zoeken op betekenis</strong> (⌘F), in de resultaten en in Grote bestanden: <q>films</q> vindt <code>IMG_4417.MOV</code>. dush leest de woorden zelf. Alleen als het er een niet kent, vraagt het na een korte pauze in het typen hetzelfde model, op deze Mac, en geeft het niets anders door dan de woorden die je typte. Wat je typt, wordt nooit opgeslagen.</p>
         </div>
 
         <div class="stack" data-reveal>
@@ -311,7 +313,7 @@
         </li>
         <li class="card" data-reveal>
           <h3 class="card__title">Recent</h3>
-          <p>De laatste 10 mappen die je hebt gescand, via Nieuwe scan of door er vanuit een scan in te gaan, één klik weg in de navigatiekolom. Vergeet deze sectie wist de opgeslagen scans van één sectie, Wis opgeslagen gegevens… die van allemaal.</p>
+          <p>De laatste 10 mappen die je hebt gescand, via Nieuwe scan of door er vanuit een scan in te gaan, één klik weg in de navigatiekolom. Vergeet deze sectie wist de opgeslagen scans van één sectie, Wis opgeslagen gegevens… die van allemaal en de ruimtegeschiedenis.</p>
           <p class="quote">Opgeslagen scans vergeten. Je bestanden zijn niet aangeraakt.</p>
         </li>
         <li class="card" data-reveal>
@@ -344,7 +346,7 @@
           <dl class="promises">
             <div>
               <dt>dush verwijdert nooit je bestanden</dt>
-              <dd>Hij kijkt alleen. Iets verwijderen is altijd jouw keuze, in de Finder of de Terminal. Het enige dat dush kan verwijderen is wat het zelf heeft opgeslagen: zijn eigen scans. Zoek je <q>Verwijder…</q>? Dat commando legt alleen uit hoe je het zelf doet, in Finder.</dd>
+              <dd>Hij kijkt alleen. Iets verwijderen is altijd jouw keuze, in de Finder of de Terminal. Het enige dat dush kan verwijderen is wat het zelf heeft opgeslagen: zijn eigen scans en de ruimtegeschiedenis. Zoek je <q>Verwijder…</q>? Dat commando legt alleen uit hoe je het zelf doet, in Finder.</dd>
             </div>
             <div>
               <dt>Geen tracking, geen profilering</dt>

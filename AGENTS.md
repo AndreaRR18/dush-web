@@ -169,7 +169,7 @@ Small, quick and optional, as in the app (design guide §11):
 |---|---|---|
 | `../dush` | The CLI (Swift). `brew tap andre_rori/tap https://codeberg.org/Andre_Rori/homebrew-tap.git` then `brew install andre_rori/tap/dush` | v2.1.0 (being released); macOS 26+, Homebrew builds it with Xcode 26 |
 | `../dush-core` | The scanning engine, shared by CLI and app, so both report the same sizes as `du` | v1.5.0 |
-| `../dush-desktop` | dush for Mac, SwiftUI, macOS 26+ | 2.0.0 on the Mac App Store (id6831255058); 2.1.0 submitted for review. Copy about 2.1.0 features is published only once it is on the store |
+| `../dush-desktop` | dush for Mac, SwiftUI, macOS 26+ | 2.1.0 on the Mac App Store (id6831255058); 2.2.0 in preparation. Copy about 2.2.0 features is published only once it is on the store; its privacy policy goes live before or with it |
 
 The CLI and the engine live on Codeberg: `https://codeberg.org/Andre_Rori/{dush,dush-core}`.
 `dush-desktop` is private for good, and visitors get a 404 there. So the site never calls the app
@@ -346,7 +346,7 @@ Labels are verb + object, Title Case in English: *Copy Command*, *Show on Codebe
     its scan, a file is shown in Finder). Back and Forward in the title bar walk the visited
     screens. Export to JSON, Markdown, CSV.
   - Saved scans: each section keeps its last 10. Forget This Section, Remove from Favorites / Remove from Recent (with Undo) and Clear Saved Data… are the only things dush removes, and only its own data.
-  - Settings › General › Keeping sections up to date: every time dush opens, a day, three days (the default), a week, or only on Rescan. The startup disk's free space says when it was checked. **Show List…** on the unreadable-paths banner names each path with its reason. **What to Look At First** / **Why Did It Change?** ask Apple Intelligence what in the scan on screen deserves a look. **Delete…** only explains how to delete in Finder (the app's key-listed exception to the wording rule). The results list has no filter field since 2.1.0.
+  - Settings › General › Keeping sections up to date: every time dush opens, a day, three days (the default), a week, or only on Rescan. The startup disk's free space says when it was checked. **Show List…** on the unreadable-paths banner names each path with its reason. **What to Look At First** / **Why Did It Change?** ask Apple Intelligence what in the scan on screen deserves a look. **Delete…** only explains how to delete in Finder (the app's key-listed exception to the wording rule). Search by meaning (⌘F, 2.2.0) in the results and in Large files: dush reads the words itself and, only for words it doesn't know, after a pause in the typing, asks Apple Intelligence, which gets the typed words and nothing about the files; what is typed is never saved. **Space history** (⇧⌘H, 2.2.0): about how much space was freed since the oldest scan, the disk's used space by day, the folders that grow back or keep growing. Always an estimate; Clear Saved Data… empties it, Forget This Section doesn't.
   - "Safe to delete?": Apple Intelligence on the Mac, metadata only. Verdicts: Safe to delete
     (teal check), Check first (orange triangle), Keep it (ink minus), Protected by dush (shield,
     dashed). Follow-up questions. Protected folders are answered locally, never sent.

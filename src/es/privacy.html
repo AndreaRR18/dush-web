@@ -84,7 +84,7 @@
           <p class="label">dush para Mac, la línea de comandos y este sitio</p>
           <h1 class="title" id="privacy-title">Política de <em>privacidad</em></h1>
           <p class="lead">dush para Mac no recoge nada ni envía nada. Esta página dice exactamente qué lee, qué guarda y dónde.</p>
-          <p class="caption">Última actualización <time datetime="2026-12-05">5 de diciembre de 2026</time></p>
+          <p class="caption">Última actualización <time datetime="2026-12-28">28 de diciembre de 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Escaneos guardados de cada sección:</strong> de cada sitio de la barra lateral, favoritos y carpetas recientes incluidos, sus 10 últimos escaneos: cuándo, y los nombres, rutas y tamaños de los elementos más grandes encontrados. La lista de archivos grandes y la medición de tus cachés de desarrollador se guardan igual. Cada escaneo guardado conserva también las rutas que no pudo leer, hasta 1.000, para poder listártelas.</li>
           <li><strong>Un mapa de las carpetas de cada sección</strong> (su índice de árbol): los nombres y tamaños de las carpetas que ha escaneado, favoritos y carpetas recientes incluidos, para que la próxima actualización vuelva a medir solo lo que ha cambiado. Es lo más grande que guarda dush, y se queda en este Mac como el resto.</li>
+          <li><strong>El historial de espacio:</strong> las rutas de 400 sitios como máximo que dush ha escaneado, con sus tamaños, las fechas y los nombres que habías excluido; como máximo, las últimas 1.000 veces que uno de ellos se redujo: la ruta, la fecha y cuánto; y el espacio ocupado en tu disco de arranque, una vez al día. Dura más que los escaneos guardados de los que sale, así que puede conservar la ruta de una carpeta incluso después de Olvidar esta sección.</li>
           <li><strong>Ajustes:</strong> tus opciones, incluidos tus favoritos y sus límites.</li>
           <li><strong>Respuestas recordadas de Apple Intelligence,</strong> con los detalles del elemento del que trata cada una, para no repetir la misma pregunta.</li>
           <li><strong>Un marcador de solo lectura</strong> del acceso al disco que diste, para no tener que darlo de nuevo.</li>
         </ul>
-        <p>Olvidar esta sección, en el menú de una sección, quita sus escaneos guardados y su mapa de carpetas; un favorito sigue siendo favorito. Quitar de Favoritos y Quitar de Recientes sacan una carpeta de la barra lateral, con sus escaneos guardados y su mapa. Vaciar datos guardados…, al final de la barra lateral y en Ajustes › General, quita los escaneos guardados y los mapas de carpetas de todas las secciones, la lista de archivos grandes y la medición de las cachés de desarrollador. Ninguno toca tus archivos, y las respuestas recordadas, los ajustes y tus favoritos se quedan.</p>
+        <p>Olvidar esta sección, en el menú de una sección, quita sus escaneos guardados y su mapa de carpetas; un favorito sigue siendo favorito. Quitar de Favoritos y Quitar de Recientes sacan una carpeta de la barra lateral, con sus escaneos guardados y su mapa. Estas tres opciones dejan el historial de espacio como está. Vaciar datos guardados…, al final de la barra lateral y en Ajustes › General, quita los escaneos guardados y los mapas de carpetas de todas las secciones, la lista de archivos grandes y la medición de las cachés de desarrollador, y vacía el historial de espacio, que empieza de cero. Ninguno toca tus archivos, y las respuestas recordadas, los ajustes y tus favoritos se quedan.</p>
         <p>Tres cosas más que saber:</p>
         <ul class="list">
           <li>El motor de escaneo escribe conteos y tiempos en el propio registro de macOS en tu Mac. Las rutas y los nombres aparecen ahí como <code>&lt;private&gt;</code>, y dush no envía ese registro a ninguna parte.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence solo funciona cuando le preguntas sobre un elemento, y se ejecuta en tu Mac. dush le da al modelo del dispositivo:</p>
+        <p>Apple Intelligence se ejecuta en tu Mac. dush le pregunta cuando lo pides tú, sobre un elemento o sobre el escaneo que tienes en pantalla. Solo en un caso dush le pregunta por su cuenta: en una búsqueda con palabras que no conoce, como se explica más abajo. Sobre un elemento, dush le da al modelo del dispositivo:</p>
         <ul class="list">
           <li>la ruta y el tamaño del elemento, y si es un archivo o una carpeta;</li>
           <li>cuántos elementos hay dentro directamente, y los nombres y tamaños de los 10 más grandes;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>Lo que contiene y la fecha tienen cada uno un interruptor en Ajustes › IA. Ambos empiezan activados. El modelo nunca recibe el contenido de los archivos.</p>
         <p>Qué mirar primero y ¿Por qué ha cambiado? preguntan al mismo modelo por el escaneo que tienes en pantalla. dush le da las rutas y los tamaños de hasta 20 de los elementos listados, su parte del escaneo, lo que dush sabe de esos sitios y hasta 6 notas breves con sus propias conclusiones, como el elemento más grande o lo que más ha crecido. Los elementos protegidos se dejan fuera, el modelo nunca recibe el contenido de los archivos y la tarjeta muestra lo que se envió.</p>
+        <p>La búsqueda en los resultados y en Archivos grandes encuentra elementos por significado. Primero, dush interpreta las palabras por sí solo. Solo cuando no conoce alguna, y tras una breve pausa al escribir, pregunta al modelo sin que pulses nada. El modelo recibe únicamente las palabras que has escrito, nada sobre tus archivos, y una línea bajo el campo lo indica. Lo que escribes nunca se guarda.</p>
         <p>Los elementos que dush protege se responden localmente y nunca se le dan al modelo, ni siquiera por su nombre dentro de su carpeta contenedora: credenciales y claves, carpetas del sistema, iCloud Drive y carpetas personales enteras. Aun así puedes preguntar por un único elemento dentro de una carpeta personal.</p>
         <p>La app muestra lo que se preguntó, bajo la respuesta.</p>
       </section>

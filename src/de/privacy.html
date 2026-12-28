@@ -84,7 +84,7 @@
           <p class="label">dush für Mac, die Kommandozeile und diese Website</p>
           <h1 class="title" id="privacy-title">Datenschutz<em>richtlinie</em></h1>
           <p class="lead">dush für Mac sammelt nichts und sendet nichts. Diese Seite sagt genau, was es liest, was es behält und wo.</p>
-          <p class="caption">Zuletzt aktualisiert <time datetime="2026-12-05">5. Dezember 2026</time></p>
+          <p class="caption">Zuletzt aktualisiert <time datetime="2026-12-28">28. Dezember 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Gesicherte Scans jedes Bereichs:</strong> für jeden Ort in der Seitenleiste, Favoriten und zuletzt benutzte Ordner eingeschlossen, seine letzten 10 Scans: wann, und die Namen, Pfade und Größen der größten gefundenen Elemente. Die Liste der großen Dateien und die Messung deiner Entwickler-Caches werden genauso aufbewahrt. Jeder gesicherte Scan bewahrt auch die Pfade auf, die er nicht lesen konnte, bis zu 1.000, damit er sie dir auflisten kann.</li>
           <li><strong>Eine Karte der Ordner jedes Bereichs</strong> (sein Baum-Index): die Namen und Größen der Ordner, die er gescannt hat, Favoriten und zuletzt benutzte Ordner eingeschlossen, damit das nächste Update nur das neu misst, was sich geändert hat. Das ist das Größte, was dush aufbewahrt, und es bleibt wie der Rest auf diesem Mac.</li>
+          <li><strong>Der Speicherverlauf:</strong> die Pfade von höchstens 400 Orten, die dush gescannt hat, mit ihren Größen, dem jeweiligen Datum und den Namen, die du ausgeschlossen hattest; höchstens die letzten 1.000 Male, bei denen einer davon kleiner geworden ist: Pfad, Datum und um wie viel; und der belegte Speicher deines Startvolumes, einmal am Tag. Er überdauert die gesicherten Scans, aus denen er entstanden ist, und kann deshalb auch nach „Diesen Bereich vergessen“ noch den Pfad eines Ordners enthalten.</li>
           <li><strong>Einstellungen:</strong> deine Einstellungen, inklusive deiner Favoriten und ihrer Grenzen.</li>
           <li><strong>Gemerkte Apple-Intelligence-Antworten,</strong> mit den Details des Elements, um das es geht, damit dieselbe Frage nicht zweimal gestellt wird.</li>
           <li><strong>Ein schreibgeschütztes Lesezeichen</strong> für den Plattenzugriff, den du gewährt hast, damit du ihn nicht erneut gewähren musst.</li>
         </ul>
-        <p>„Diesen Bereich vergessen“, im Menü eines Bereichs, entfernt dessen gesicherte Scans und seine Ordnerkarte; ein Favorit bleibt ein Favorit. „Aus Favoriten entfernen“ und „Aus ‚Zuletzt benutzt‘ entfernen“ nehmen einen Ordner samt seinen gesicherten Scans und seiner Karte aus der Seitenleiste. „Gesicherte Daten entfernen …“, unten in der Seitenleiste und in Einstellungen › Allgemein, entfernt die gesicherten Scans und Ordnerkarten aller Bereiche, die Liste der großen Dateien und die Messung der Entwickler-Caches. Keines davon tastet deine Dateien an, und gemerkte Antworten, Einstellungen und deine Favoriten bleiben.</p>
+        <p>„Diesen Bereich vergessen“, im Menü eines Bereichs, entfernt dessen gesicherte Scans und seine Ordnerkarte; ein Favorit bleibt ein Favorit. „Aus Favoriten entfernen“ und „Aus ‚Zuletzt benutzt‘ entfernen“ nehmen einen Ordner samt seinen gesicherten Scans und seiner Karte aus der Seitenleiste. Diese drei lassen den Speicherverlauf, wie er ist. „Gesicherte Daten entfernen …“, unten in der Seitenleiste und in Einstellungen › Allgemein, entfernt die gesicherten Scans und Ordnerkarten aller Bereiche, die Liste der großen Dateien und die Messung der Entwickler-Caches und leert den Speicherverlauf, der dann von vorn beginnt. Keines davon tastet deine Dateien an, und gemerkte Antworten, Einstellungen und deine Favoriten bleiben.</p>
         <p>Drei Dinge noch:</p>
         <ul class="list">
           <li>Die Scan-Engine schreibt Zählungen und Zeiten in das eigene Protokoll von macOS auf deinem Mac. Pfade und Namen erscheinen dort als <code>&lt;private&gt;</code>, und dush schickt dieses Protokoll nirgends hin.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence arbeitet nur, wenn du es zu einem Element befragst, und läuft auf deinem Mac. dush gibt dem On-Device-Modell:</p>
+        <p>Apple Intelligence läuft auf deinem Mac. dush zieht das Modell heran, wenn du etwas zu einem Element oder zum Scan auf dem Bildschirm fragst. Nur in einem Fall fragt dush von selbst: bei einer Suche mit Wörtern, die es nicht kennt, wie weiter unten beschrieben. Zu einem Element gibt dush dem On-Device-Modell:</p>
         <ul class="list">
           <li>Pfad und Größe des Elements und ob es eine Datei oder ein Ordner ist;</li>
           <li>wie viele Elemente direkt darin liegen, und die Namen und Größen der 10 größten;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>Was darin liegt und das Datum haben je einen Schalter in Einstellungen › KI. Beide sind an. Das Modell bekommt nie Dateiinhalte.</p>
         <p>Was zuerst ansehen und Warum hat es sich geändert? fragen dasselbe Modell zum Scan auf dem Bildschirm. dush gibt ihm Pfade und Größen von bis zu 20 der aufgelisteten Elemente, ihren Anteil am Scan, was dush über diese Orte weiß und bis zu 6 kurze Notizen zu seinen eigenen Schlussfolgerungen, etwa das größte Element oder was am meisten gewachsen ist. Geschützte Elemente bleiben außen vor, das Modell bekommt nie Dateiinhalte, und die Karte zeigt, was gesendet wurde.</p>
+        <p>Die Suche in den Ergebnissen und in „Große Dateien“ findet Elemente nach Bedeutung. Zuerst liest dush die Wörter selbst. Nur wenn es einige davon nicht kennt, fragt es nach einer kurzen Tipppause das Modell, ohne dass du etwas drückst. Das Modell bekommt nur deine eingegebenen Wörter, nichts über deine Dateien, und eine Zeile unter dem Suchfeld sagt das auch. Was du eingibst, wird nie gesichert.</p>
         <p>Elemente, die dush schützt, werden lokal beantwortet und nie an das Modell gegeben, nicht einmal namentlich innerhalb ihres Elternordners: Zugangsdaten und Schlüssel, Systemordner, iCloud Drive und ganze persönliche Ordner. Du kannst trotzdem nach einem einzelnen Element in einem persönlichen Ordner fragen.</p>
         <p>Die App zeigt, was gefragt wurde, unter der Antwort.</p>
       </section>
