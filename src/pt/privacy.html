@@ -84,7 +84,7 @@
           <p class="label">o dush para Mac, a linha de comandos e este site</p>
           <h1 class="title" id="privacy-title">Política de <em>privacidade</em></h1>
           <p class="lead">O dush para Mac não recolhe nada nem envia nada. Esta página diz exatamente o que lê, o que guarda e onde.</p>
-          <p class="caption">Última atualização <time datetime="2026-12-05">5 de dezembro de 2026</time></p>
+          <p class="caption">Última atualização <time datetime="2026-12-28">28 de dezembro de 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Análises guardadas de cada secção:</strong> de cada sítio da barra lateral, incluindo favoritos e pastas recentes, as suas últimas 10 análises: quando, e os nomes, caminhos e tamanhos dos maiores elementos encontrados. A lista de ficheiros grandes e a medição das suas caches de programador ficam guardadas da mesma forma. Cada análise guardada também guarda os caminhos que não conseguiu ler, até 1&nbsp;000, para os poder listar.</li>
           <li><strong>Um mapa das pastas de cada secção</strong> (o seu índice de árvore): os nomes e tamanhos das pastas que analisou, favoritos e pastas recentes incluídos, para a próxima atualização medir outra vez só o que mudou. É a coisa maior que o dush guarda, e fica neste Mac como o resto.</li>
+          <li><strong>O histórico do espaço:</strong> os caminhos de, no máximo, 400 locais que o dush analisou, com os tamanhos, as datas e os nomes que tinha excluído; no máximo, as últimas 1&nbsp;000 vezes em que um deles diminuiu: o caminho, a data e quanto; e o espaço ocupado no seu disco de arranque, uma vez por dia. Dura mais do que as análises guardadas de que é feito, por isso ainda pode conter o caminho de uma pasta depois de Esquecer esta secção.</li>
           <li><strong>Definições:</strong> as suas escolhas, incluindo os favoritos e os seus limites.</li>
           <li><strong>Respostas da Apple Intelligence memorizadas,</strong> com os detalhes do elemento a que cada uma diz respeito, para a mesma pergunta não ser feita duas vezes.</li>
           <li><strong>Um marcador só de leitura</strong> do acesso ao disco que concedeu, para não ter de o dar outra vez.</li>
         </ul>
-        <p>Esquecer esta secção, no menu de uma secção, remove as suas análises guardadas e o seu mapa de pastas; um favorito continua a ser favorito. Remover dos favoritos e Remover dos recentes tiram uma pasta da barra lateral, com as suas análises guardadas e o seu mapa. Limpar dados guardados…, no fundo da barra lateral e em Definições › Geral, remove as análises guardadas e os mapas de pastas de todas as secções, a lista de ficheiros grandes e a medição das caches de programador. Nenhum deles toca nos seus ficheiros, e as respostas memorizadas, as definições e os seus favoritos ficam.</p>
+        <p>Esquecer esta secção, no menu de uma secção, remove as suas análises guardadas e o seu mapa de pastas; um favorito continua a ser favorito. Remover dos favoritos e Remover dos recentes tiram uma pasta da barra lateral, com as suas análises guardadas e o seu mapa. Estas três ações deixam o histórico do espaço como está. Limpar dados guardados…, no fundo da barra lateral e em Definições › Geral, remove as análises guardadas e os mapas de pastas de todas as secções, a lista de ficheiros grandes e a medição das caches de programador, e esvazia o histórico do espaço, que recomeça do zero. Nenhum deles toca nos seus ficheiros, e as respostas memorizadas, as definições e os seus favoritos ficam.</p>
         <p>Mais três coisas a saber:</p>
         <ul class="list">
           <li>O motor de análise escreve contagens e tempos no próprio registo do macOS no seu Mac. Os caminhos e nomes aparecem lá como <code>&lt;private&gt;</code>, e o dush não envia esse registo para lado nenhum.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>A Apple Intelligence só funciona quando lhe pergunta sobre um elemento, e corre no seu Mac. O dush dá ao modelo no dispositivo:</p>
+        <p>A Apple Intelligence corre no seu Mac. O dush consulta-a a seu pedido, sobre um elemento ou sobre a análise que está no ecrã. Só num caso o dush a consulta por iniciativa própria: numa pesquisa com palavras que não conhece, como se explica mais abaixo. Sobre um elemento, o dush dá ao modelo no dispositivo:</p>
         <ul class="list">
           <li>o caminho e o tamanho do elemento, e se é um ficheiro ou uma pasta;</li>
           <li>quantos elementos lá dentro diretamente, e os nomes e tamanhos dos 10 maiores;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>O que lá está dentro e a data têm cada um um interruptor em Definições › IA. Ambos começam ligados. O modelo nunca recebe os conteúdos dos ficheiros.</p>
         <p>O que ver primeiro e Porque mudou? perguntam ao mesmo modelo pela análise que está no ecrã. O dush dá-lhe os caminhos e tamanhos de, no máximo, 20 dos elementos listados, a sua parte da análise, o que sabe sobre esses sítios e, no máximo, 6 notas curtas com as suas próprias conclusões, como o maior elemento ou o que mais cresceu. Os elementos protegidos ficam de fora, o modelo nunca recebe os conteúdos dos ficheiros e o cartão mostra o que foi enviado.</p>
+        <p>A pesquisa nos resultados e em Ficheiros grandes encontra elementos por significado. Primeiro, o dush lê as palavras sozinho. Só quando não conhece alguma, e depois de uma breve pausa na escrita, pergunta ao modelo, sem que tenha de carregar em nada. O modelo recebe apenas as palavras que escreveu, nada sobre os seus ficheiros, e uma linha debaixo do campo di-lo. O que escreve nunca é guardado.</p>
         <p>Os elementos que o dush protege recebem resposta localmente e nunca são dados ao modelo, nem sequer pelo nome dentro da pasta que os contém: credenciais e chaves, pastas do sistema, o iCloud Drive e pastas pessoais inteiras. Ainda pode perguntar sobre um único elemento dentro de uma pasta pessoal.</p>
         <p>A app mostra o que foi perguntado, debaixo da resposta.</p>
       </section>

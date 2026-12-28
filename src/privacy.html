@@ -84,7 +84,7 @@
           <p class="label">dush for Mac, the command line and this website</p>
           <h1 class="title" id="privacy-title">Privacy <em>Policy</em></h1>
           <p class="lead">dush for Mac collects nothing and sends nothing. This page says exactly what it reads, what it keeps and where.</p>
-          <p class="caption">Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
+          <p class="caption">Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Saved scans of each section:</strong> for each place in the sidebar, your favorites and recent folders included, its last 10 scans: when, and the names, paths and sizes of the biggest items found. The Large files list and the measurement of your developer caches are kept the same way. Each saved scan also keeps the paths it couldn't read, up to 1,000, so it can list them for you.</li>
           <li><strong>A map of each section's folders</strong> (its tree index): the names and sizes of the folders it scanned, favorites and recent folders included, so the next update measures again only what changed. It's the biggest thing dush keeps, and it stays on this Mac like the rest.</li>
+          <li><strong>The Space history:</strong> the paths of at most 400 places dush scanned, with their sizes, the dates and the names you had excluded; at most the last 1,000 times one of them got smaller: the path, the date and by how much; and how much of your startup disk was in use, once a day. It outlives the saved scans it was worked out from, so it can still hold a folder's path after Forget This Section.</li>
           <li><strong>Settings:</strong> your choices, including your favorites and their limits.</li>
           <li><strong>Remembered Apple Intelligence answers,</strong> with the details of the item each one is about, so the same question isn't asked twice.</li>
           <li><strong>A read-only bookmark</strong> of the disk access you gave, so you don't have to give it again.</li>
         </ul>
-        <p>Forget This Section, in a section's menu, removes that section's saved scans and its map of folders; a favorite stays a favorite. Remove from Favorites and Remove from Recent take a folder out of the sidebar, with its saved scans and its map. Clear Saved Data…, at the bottom of the sidebar and in Settings › General, removes the saved scans and folder maps of every section, the Large files list and the developer caches' measurement. None of them touches your files, and remembered answers, settings and your favorites stay.</p>
+        <p>Forget This Section, in a section's menu, removes that section's saved scans and its map of folders; a favorite stays a favorite. Remove from Favorites and Remove from Recent take a folder out of the sidebar, with its saved scans and its map. These three leave the Space history as it is. Clear Saved Data…, at the bottom of the sidebar and in Settings › General, removes the saved scans and folder maps of every section, the Large files list and the developer caches' measurement, and empties the Space history, which starts over. None of them touches your files, and remembered answers, settings and your favorites stay.</p>
         <p>Three more things to know:</p>
         <ul class="list">
           <li>The scanning engine writes counts and timings to macOS's own log on your Mac. Paths and names show there as <code>&lt;private&gt;</code>, and dush sends that log nowhere.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence works only when you ask it about an item, and it runs on your Mac. dush gives the on-device model:</p>
+        <p>Apple Intelligence runs on your Mac. dush asks it when you do, about an item or about the scan on screen. In one case only, dush asks it by itself: a search with words dush doesn't know, described below. About an item, dush gives the on-device model:</p>
         <ul class="list">
           <li>the item's path and size, and whether it's a file or a folder;</li>
           <li>how many items sit directly inside it, and the names and sizes of the 10 largest;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>What sits inside and the date each have a switch in Settings › AI. Both start on. The model never gets file contents.</p>
         <p>What to Look At First and Why Did It Change? ask the same model about the scan on screen. dush gives it the paths and sizes of up to 20 of the listed items, their share of the scan, what dush knows about those places and up to 6 short notes of its own conclusions, like the largest item or what grew most. Protected items are left out, the model never gets file contents, and the card shows what was sent.</p>
+        <p>The search in the results and in Large files finds items by meaning. dush reads the words by itself first. Only when it doesn't know some of them, and after a short pause in your typing, does it ask the model, without you pressing anything. The model gets only the words you typed, nothing about your files, and a line under the field says so. What you type is never saved.</p>
         <p>Items dush protects are answered locally and never given to the model, not even by name inside their parent folder: credentials and keys, system folders, iCloud Drive, and personal folders as a whole. You can still ask about a single item inside a personal folder.</p>
         <p>The app shows what was asked, under the answer.</p>
       </section>

@@ -84,7 +84,7 @@
           <p class="label">dush na Maca, wiersz poleceń i ta strona</p>
           <h1 class="title" id="privacy-title">Polityka <em>prywatności</em></h1>
           <p class="lead">dush na Maca nic nie zbiera i nic nie wysyła. Ta strona mówi dokładnie, co czyta, co przechowuje i gdzie.</p>
-          <p class="caption">Ostatnia aktualizacja <time datetime="2026-12-05">5 grudnia 2026</time></p>
+          <p class="caption">Ostatnia aktualizacja <time datetime="2026-12-28">28 grudnia 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Zapisane skany każdej sekcji:</strong> dla każdego miejsca na pasku bocznym, łącznie z ulubionymi i ostatnimi folderami, jego 10 ostatnich skanów: kiedy, oraz nazwy, ścieżki i rozmiary największych znalezionych elementów. Lista dużych plików i pomiar Twoich cache deweloperskich są przechowywane tak samo. Każdy zapisany skan zachowuje też ścieżki, których nie mógł odczytać, do 1&nbsp;000, żeby móc je dla Ciebie wypisać.</li>
           <li><strong>Mapa folderów każdej sekcji</strong> (jej indeks drzewa): nazwy i rozmiary folderów, które przeskanowała, łącznie z ulubionymi i ostatnimi folderami, żeby następna aktualizacja mierzyła ponownie tylko to, co się zmieniło. To największa rzecz, jaką dush przechowuje, i zostaje na tym Macu jak reszta.</li>
+          <li><strong>Historia miejsca:</strong> ścieżki najwyżej 400 miejsc przeskanowanych przez dush, z ich rozmiarami, datami i wykluczonymi nazwami; najwyżej 1&nbsp;000 ostatnich przypadków, gdy któreś z nich zmalało: ścieżka, data i o ile; oraz zajęte miejsce na dysku startowym, raz dziennie. Trwa dłużej niż zapisane skany, z których powstała, więc także po Zapomnij o tej sekcji może nadal zawierać ścieżkę folderu.</li>
           <li><strong>Ustawienia:</strong> Twoje wybory, w tym ulubione foldery i ich limity.</li>
           <li><strong>Zapamiętane odpowiedzi Apple Intelligence,</strong> ze szczegółami elementu, którego dotyczy każda, żeby nie zadawać dwa razy tego samego pytania.</li>
           <li><strong>Zakładka tylko do odczytu</strong> dostępu do dysku, który przyznałeś, żeby nie musieć przyznawać go ponownie.</li>
         </ul>
-        <p>Zapomnij o tej sekcji, w menu sekcji, usuwa jej zapisane skany i mapę folderów; ulubiony folder pozostaje ulubionym. Usuń z Ulubionych i Usuń z Ostatnich zabierają folder z paska bocznego razem z jego zapisanymi skanami i mapą. Wyczyść zapisane dane…, na dole paska bocznego i w Ustawieniach › Ogólne, usuwa zapisane skany i mapy folderów wszystkich sekcji, listę dużych plików i pomiar cache deweloperskich. Żadna z tych opcji nie dotyka Twoich plików, a zapamiętane odpowiedzi, ustawienia i ulubione foldery zostają.</p>
+        <p>Zapomnij o tej sekcji, w menu sekcji, usuwa jej zapisane skany i mapę folderów; ulubiony folder pozostaje ulubionym. Usuń z Ulubionych i Usuń z Ostatnich zabierają folder z paska bocznego razem z jego zapisanymi skanami i mapą. Te trzy opcje nie zmieniają historii miejsca. Wyczyść zapisane dane…, na dole paska bocznego i w Ustawieniach › Ogólne, usuwa zapisane skany i mapy folderów wszystkich sekcji, listę dużych plików i pomiar cache deweloperskich oraz czyści historię miejsca, która zaczyna się od nowa. Żadna z tych opcji nie dotyka Twoich plików, a zapamiętane odpowiedzi, ustawienia i ulubione foldery zostają.</p>
         <p>Jeszcze trzy rzeczy, o których warto wiedzieć:</p>
         <ul class="list">
           <li>Silnik skanujący zapisuje liczby i czasy do własnego dziennika macOS na Twoim Macu. Ścieżki i nazwy pojawiają się tam jako <code>&lt;private&gt;</code>, a dush nigdzie tego dziennika nie wysyła.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence działa tylko, gdy zapytasz o element, i uruchamia się na Twoim Macu. dush daje modelowi na urządzeniu:</p>
+        <p>Apple Intelligence działa na Twoim Macu. dush korzysta z niej, gdy o coś zapytasz: o element albo o skan na ekranie. Tylko w jednym przypadku dush pyta ją z własnej inicjatywy: przy wyszukiwaniu ze słowami, których nie zna, co opisano niżej. Gdy pytasz o element, dush daje modelowi na urządzeniu:</p>
         <ul class="list">
           <li>ścieżkę i rozmiar elementu oraz to, czy to plik, czy folder;</li>
           <li>ile elementów jest bezpośrednio w środku, oraz nazwy i rozmiary 10 największych;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>To, co w środku, oraz data mają osobne przełączniki w Ustawieniach › AI. Oba są na starcie włączone. Model nigdy nie dostaje zawartości plików.</p>
         <p>Co sprawdzić najpierw i Dlaczego to się zmieniło? pytają ten sam model o skan na ekranie. dush przekazuje mu ścieżki i rozmiary najwyżej 20 elementów z listy, ich udział w skanie, to, co dush wie o tych miejscach, oraz najwyżej 6 krótkich notatek z własnymi wnioskami, np. o największym elemencie albo o tym, co urosło najbardziej. Elementy chronione są pomijane, model nigdy nie dostaje zawartości plików, a karta pokazuje, co zostało wysłane.</p>
+        <p>Wyszukiwanie w wynikach i w Dużych plikach znajduje elementy według znaczenia. Najpierw dush sam odczytuje słowa. Tylko gdy któregoś nie zna, po krótkiej przerwie w pisaniu pyta model, bez żadnego kliknięcia z Twojej strony. Model dostaje wyłącznie wpisane przez Ciebie słowa, nic o Twoich plikach, i mówi o tym wiersz pod polem wyszukiwania. To, co wpisujesz, nigdy nie jest zapisywane.</p>
         <p>Elementy chronione przez dush otrzymują odpowiedź lokalnie i nigdy nie trafiają do modelu, nawet pod nazwą wewnątrz folderu nadrzędnego: dane uwierzytelniające i klucze, foldery systemowe, iCloud Drive oraz całe foldery osobiste. Możesz jednak zapytać o pojedynczy element wewnątrz folderu osobistego.</p>
         <p>Aplikacja pokazuje, o co zapytano, pod odpowiedzią.</p>
       </section>

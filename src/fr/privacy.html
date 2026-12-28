@@ -84,7 +84,7 @@
           <p class="label">dush pour Mac, la ligne de commande et ce site</p>
           <h1 class="title" id="privacy-title">Politique de <em>confidentialité</em></h1>
           <p class="lead">dush pour Mac ne collecte rien et n’envoie rien. Cette page dit exactement ce qu’il lit, ce qu’il garde et où.</p>
-          <p class="caption">Dernière mise à jour <time datetime="2026-12-05">5 décembre 2026</time></p>
+          <p class="caption">Dernière mise à jour <time datetime="2026-12-28">28 décembre 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Analyses enregistrées de chaque section&nbsp;:</strong> pour chaque endroit de la barre latérale, favoris et dossiers récents compris, ses 10 dernières analyses&nbsp;: quand, et les noms, chemins et tailles des plus gros éléments trouvés. La liste des fichiers volumineux et la mesure de vos caches de développement sont gardées de la même façon. Chaque analyse enregistrée garde aussi les chemins qu’elle n’a pas pu lire, jusqu’à 1&nbsp;000, pour pouvoir vous les lister.</li>
           <li><strong>Une carte des dossiers de chaque section</strong> (son index d’arborescence)&nbsp;: les noms et tailles des dossiers qu’elle a analysés, favoris et dossiers récents compris, pour que la prochaine mise à jour ne remesure que ce qui a changé. C’est la plus grosse chose que dush garde, et elle reste sur ce Mac comme le reste.</li>
+          <li><strong>L’historique de l’espace&nbsp;:</strong> les chemins d’au plus 400 endroits analysés par dush, avec leurs tailles, les dates et les noms que vous aviez exclus&nbsp;; au plus les 1&nbsp;000 dernières fois où l’un d’eux a rétréci&nbsp;: le chemin, la date et de combien&nbsp;; et l’espace utilisé sur votre disque de démarrage, une fois par jour. Il dure plus longtemps que les analyses enregistrées dont il est tiré, et peut donc encore contenir le chemin d’un dossier après Oublier cette section.</li>
           <li><strong>Réglages&nbsp;:</strong> vos choix, dont vos favoris et leurs limites.</li>
           <li><strong>Réponses d’Apple Intelligence mémorisées,</strong> avec les détails de l’élément concerné, pour ne pas poser deux fois la même question.</li>
           <li><strong>Un signet en lecture seule</strong> de l’accès au disque que vous avez accordé, pour ne pas avoir à le redonner.</li>
         </ul>
-        <p>Oublier cette section, dans le menu d’une section, retire ses analyses enregistrées et sa carte de dossiers&nbsp;; un favori reste un favori. Retirer des favoris et Retirer des récents enlèvent un dossier de la barre latérale, avec ses analyses enregistrées et sa carte. Vider les données enregistrées…, en bas de la barre latérale et dans Réglages › Général, retire les analyses enregistrées et les cartes de dossiers de chaque section, la liste des fichiers volumineux et la mesure des caches de développement. Aucun ne touche à vos fichiers, et les réponses mémorisées, les réglages et vos favoris restent.</p>
+        <p>Oublier cette section, dans le menu d’une section, retire ses analyses enregistrées et sa carte de dossiers&nbsp;; un favori reste un favori. Retirer des favoris et Retirer des récents enlèvent un dossier de la barre latérale, avec ses analyses enregistrées et sa carte. Ces trois actions laissent l’historique de l’espace tel quel. Vider les données enregistrées…, en bas de la barre latérale et dans Réglages › Général, retire les analyses enregistrées et les cartes de dossiers de chaque section, la liste des fichiers volumineux et la mesure des caches de développement, et vide l’historique de l’espace, qui repart de zéro. Aucun ne touche à vos fichiers, et les réponses mémorisées, les réglages et vos favoris restent.</p>
         <p>Trois choses encore à savoir&nbsp;:</p>
         <ul class="list">
           <li>Le moteur d’analyse écrit des compteurs et des durées dans le journal propre à macOS sur votre Mac. Les chemins et noms y apparaissent comme <code>&lt;private&gt;</code>, et dush n’envoie ce journal nulle part.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence ne fonctionne que si vous l’interrogez sur un élément, et il tourne sur votre Mac. dush donne au modèle embarqué&nbsp;:</p>
+        <p>Apple Intelligence tourne sur votre Mac. dush l’interroge quand vous le demandez, sur un élément ou sur l’analyse à l’écran. Dans un seul cas, dush l’interroge de lui-même&nbsp;: une recherche avec des mots qu’il ne connaît pas, décrite plus bas. Sur un élément, dush donne au modèle embarqué&nbsp;:</p>
         <ul class="list">
           <li>le chemin et la taille de l’élément, et s’il s’agit d’un fichier ou d’un dossier&nbsp;;</li>
           <li>combien d’éléments il contient directement, et les noms et tailles des 10 plus gros&nbsp;;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>Ce qu’il contient et la date ont chacun un interrupteur dans Réglages › IA. Les deux sont activés au départ. Le modèle ne reçoit jamais le contenu des fichiers.</p>
         <p>Quoi regarder en premier et Pourquoi cela a-t-il changé&nbsp;? interrogent le même modèle sur l’analyse à l’écran. dush lui donne les chemins et les tailles d’au plus 20 des éléments listés, leur part de l’analyse, ce que dush sait de ces endroits et au plus 6 courtes notes sur ses propres conclusions, comme l’élément le plus gros ou ce qui a le plus grossi. Les éléments protégés sont laissés de côté, le modèle ne reçoit jamais le contenu des fichiers et la fiche montre ce qui a été envoyé.</p>
+        <p>La recherche dans les résultats et dans Fichiers volumineux trouve les éléments par le sens. dush lit d’abord les mots lui-même. Seulement quand il n’en connaît pas certains, et après une courte pause dans votre saisie, il interroge le modèle, sans que vous ayez à cliquer. Le modèle ne reçoit que les mots que vous avez saisis, rien sur vos fichiers, et une ligne sous le champ l’indique. Ce que vous saisissez n’est jamais enregistré.</p>
         <p>Les éléments protégés par dush reçoivent une réponse localement et ne sont jamais donnés au modèle, même pas par leur nom dans leur dossier parent : identifiants et clés, dossiers système, iCloud Drive et dossiers personnels entiers. Vous pouvez quand même interroger un seul élément dans un dossier personnel.</p>
         <p>L’app affiche ce qui a été demandé, sous la réponse.</p>
       </section>

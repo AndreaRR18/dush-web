@@ -84,7 +84,7 @@
           <p class="label">dush per Mac, la riga di comando e questo sito</p>
           <h1 class="title" id="privacy-title">Informativa sulla <em>privacy</em></h1>
           <p class="lead">dush per Mac non raccoglie nulla e non invia nulla. Questa pagina dice esattamente cosa legge, cosa conserva e dove.</p>
-          <p class="caption">Ultimo aggiornamento <time datetime="2026-12-05">5 dicembre 2026</time></p>
+          <p class="caption">Ultimo aggiornamento <time datetime="2026-12-28">28 dicembre 2026</time></p>
         </div>
         <figure class="illustration" aria-hidden="true">
           <picture>
@@ -131,11 +131,12 @@
         <ul class="list">
           <li><strong>Scansioni salvate di ogni sezione:</strong> per ogni posto della barra laterale, preferiti e cartelle recenti compresi, le sue ultime 10 scansioni: quando, e nomi, percorsi e dimensioni dei più grandi elementi trovati. L'elenco dei file di grandi dimensioni e la misura delle tue cache di sviluppo sono conservati allo stesso modo. Ogni scansione salvata conserva anche i percorsi che non ha potuto leggere, fino a 1.000, per poterteli elencare.</li>
           <li><strong>Una mappa delle cartelle di ogni sezione</strong> (il suo indice ad albero): i nomi e le dimensioni delle cartelle che ha scansionato, preferiti e cartelle recenti compresi, così il prossimo aggiornamento misura di nuovo solo ciò che è cambiato. È la cosa più grande che dush conserva, e resta su questo Mac come il resto.</li>
+          <li><strong>La cronologia dello spazio:</strong> i percorsi di al massimo 400 posti scansionati da dush, con le loro dimensioni, le date e i nomi che avevi escluso; al massimo le ultime 1.000 volte in cui uno di loro si è ridotto: il percorso, la data e di quanto; e lo spazio occupato sul disco di avvio, una volta al giorno. Dura più delle scansioni salvate da cui è ricavata, quindi può contenere ancora il percorso di una cartella dopo Dimentica questa sezione.</li>
           <li><strong>Impostazioni:</strong> le tue scelte, inclusi i preferiti e i loro limiti.</li>
           <li><strong>Risposte di Apple Intelligence ricordate,</strong> con i dettagli dell'elemento a cui si riferiscono, così la stessa domanda non viene fatta due volte.</li>
           <li><strong>Un segnalibro di sola lettura</strong> per l'accesso al disco che hai concesso, così non devi darlo di nuovo.</li>
         </ul>
-        <p>Dimentica questa sezione, nel menu di una sezione, rimuove le sue scansioni salvate e la sua mappa delle cartelle; un preferito resta un preferito. Rimuovi dai Preferiti e Rimuovi da Recenti tolgono una cartella dalla barra laterale, con le sue scansioni salvate e la sua mappa. Svuota dati salvati…, in fondo alla barra laterale e in Impostazioni › Generali, rimuove le scansioni salvate e le mappe delle cartelle di ogni sezione, l'elenco dei file di grandi dimensioni e la misura delle cache di sviluppo. Nessuno di questi tocca i tuoi file, e risposte ricordate, impostazioni e preferiti restano.</p>
+        <p>Dimentica questa sezione, nel menu di una sezione, rimuove le sue scansioni salvate e la sua mappa delle cartelle; un preferito resta un preferito. Rimuovi dai Preferiti e Rimuovi da Recenti tolgono una cartella dalla barra laterale, con le sue scansioni salvate e la sua mappa. Queste tre azioni lasciano la cronologia dello spazio com'è. Svuota dati salvati…, in fondo alla barra laterale e in Impostazioni › Generali, rimuove le scansioni salvate e le mappe delle cartelle di ogni sezione, l'elenco dei file di grandi dimensioni e la misura delle cache di sviluppo, e svuota la cronologia dello spazio, che riparte da zero. Nessuno di questi tocca i tuoi file, e risposte ricordate, impostazioni e preferiti restano.</p>
         <p>Tre cose ancora da sapere:</p>
         <ul class="list">
           <li>Il motore di scansione scrive conteggi e tempi nel log proprio di macOS sul tuo Mac. Percorsi e nomi lì appaiono come <code>&lt;private&gt;</code>, e dush non manda quel log da nessuna parte.</li>
@@ -156,7 +157,7 @@
 
       <section class="doc__part" aria-labelledby="ai-title">
         <h2 class="doc__heading" id="ai-title">Apple Intelligence</h2>
-        <p>Apple Intelligence funziona solo quando gli chiedi qualcosa su un elemento, e gira sul tuo Mac. dush dà al modello on-device:</p>
+        <p>Apple Intelligence gira sul tuo Mac. dush la interpella quando lo chiedi tu, su un elemento o sulla scansione che hai davanti. In un solo caso dush lo fa da solo: quando cerchi con parole che non conosce, come spiegato più sotto. Su un elemento, dush dà al modello on-device:</p>
         <ul class="list">
           <li>percorso e dimensione dell'elemento, e se è un file o una cartella;</li>
           <li>quanti elementi contiene direttamente, e nomi e dimensioni dei 10 più grandi;</li>
@@ -166,6 +167,7 @@
         </ul>
         <p>Cosa contiene e la data hanno ognuna un interruttore in Impostazioni › AI. Entrambi partono attivi. Il modello non riceve mai i contenuti dei file.</p>
         <p>Cosa guardare prima e Perché è cambiato? interrogano lo stesso modello sulla scansione che hai davanti. dush gli dà percorsi e dimensioni di al massimo 20 degli elementi elencati, la loro quota della scansione, cosa sa dush di quei posti e al massimo 6 brevi note con le sue conclusioni, come l'elemento più grande o ciò che è cresciuto di più. Gli elementi protetti restano fuori, il modello non riceve mai i contenuti dei file e la scheda mostra cosa è stato inviato.</p>
+        <p>La ricerca nei risultati e in File di grandi dimensioni trova gli elementi per significato. Prima dush legge le parole da solo. Solo quando non ne conosce qualcuna, e dopo una breve pausa mentre scrivi, chiede al modello, senza che tu prema nulla. Il modello riceve soltanto le parole che hai scritto, niente sui tuoi file, e una riga sotto il campo lo dice. Quello che scrivi non viene mai salvato.</p>
         <p>Gli elementi che dush protegge ricevono risposta in locale e non vengono mai dati al modello, nemmeno per nome dentro la cartella che li contiene: credenziali e chiavi, cartelle di sistema, iCloud Drive e intere cartelle personali. Puoi comunque chiedere di un singolo elemento dentro una cartella personale.</p>
         <p>L'app mostra cosa è stato chiesto, sotto la risposta.</p>
       </section>
