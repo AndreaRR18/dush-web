@@ -15,6 +15,8 @@ never through the links. A tool without skills opens the `SKILL.md` itself.
 |---|---|
 | `dush-web-copy-voice` | any text, in English or a translation: the voice, the app's own wording, the eight-language workflow, `tools/copy_scan.py` |
 | `dush-web-design` | anything visual: the Paper style, tokens, components, a section or page, the review of a change |
+| `dush-marketing` | marketing and acquisition: segments, positioning, channels, the roadmap, metrics, the plan in `docs/marketing/` |
+| `dush-seo` | search visibility: metadata, `sitemap.xml`/`robots.txt`, hreflang, structured data, keywords, search-engine submission |
 
 ## Any agent, the same rules
 
@@ -101,7 +103,10 @@ scripts/             the harness, TypeScript run directly by Node (no compile st
   contact address that differs from the support page's, or is dated in the future; and every page
   links to it;
 - a translation (`src/{de,es,fr,it,nl,pl,pt}/`) differs from its English page in `<html lang>`,
-  tag structure, links (so the contact address too) or "last updated" date.
+  tag structure, links (so the contact address too) or "last updated" date;
+- the sitemap (`src/sitemap.xml`), any page's `hreflang` block and `src/robots.txt` disagree with
+  each other or with the file tree (a URL missing, extra, duplicated or pointing at the wrong
+  page).
 
 A new rule of this file that a script can check gets a check in `scripts/check.ts`.
 
@@ -162,6 +167,11 @@ Small, quick and optional, as in the app (design guide §11):
   (`gibbone-aromi-3e@icloud.com`). Change the address in all 16 files at once.
 - `hreflang` links are absolute (`https://andrearr18.github.io/dush-web/…`), as search engines require. Move them
   with the site if it ever gets another domain.
+- The **sitemap** (`src/sitemap.xml`) lists the absolute URL of every page in every language — the same URLs the
+  `hreflang` blocks name — and **`src/robots.txt`** points at it with a `Sitemap:` line. A new page or language
+  updates the sitemap in the same change. (On the GitHub Pages subpath, crawlers likely never fetch `robots.txt`:
+  RFC 9309 fetches it only at the host root, so the sitemap is submitted directly in Search Console and Bing
+  Webmaster Tools — see `docs/marketing/runbook-search-submission.md`.)
 
 ## The platform (sibling folders in `../`)
 

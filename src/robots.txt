@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andrearr18.github.io/dush-web/sitemap.xml

@@ -14,7 +14,9 @@
 // come before it), sends no referrer, and holds no web address in an inline script or style. The
 // privacy page keeps the sections a notice needs, names the authority and the host's own
 // statement, shares its contact address with the support page, and is never dated in the future;
-// every page links to it.
+// every page links to it. The sitemap lists exactly the absolute URL of every page in every
+// language, each page's hreflang block names those same URLs, and robots.txt points at the
+// sitemap without blocking the site.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -242,6 +244,107 @@ function checkLanguages(): Problem[] {
   return problems;
 }
 
+/** The site's absolute address, taken from the English home page's own hreflang link: the HTML stays the source of truth. */
+function siteBase(problems: Problem[]): string {
+  const home = readFileSync(join(src, "index.html"), "utf8");
+  const href = /<link rel="alternate" hreflang="en" href="([^"]+)"/.exec(home)?.[1] ?? "";
+  const base = href.endsWith("index.html") ? href.slice(0, -"index.html".length) : "";
+  if (base === "") {
+    problems.push({ file: join(src, "index.html"), line: 1, message: 'cannot read the site\'s absolute base URL from its hreflang="en" link' });
+  }
+  return base;
+}
+
+/**
+ * The sitemap, the hreflang blocks and robots.txt stay in step with the pages. The sitemap lists
+ * exactly the absolute URL of every page in every language; each page's hreflang block names those
+ * same URLs once each (eight languages and x-default, no duplicates); robots.txt points at the
+ * sitemap and no Disallow covers the site.
+ * The URLs come from the file tree and the home page's own hreflang link, so a new page or
+ * language fails the check until the sitemap is updated too.
+ */
+function checkSeoFiles(problems: Problem[]): void {
+  const base = siteBase(problems);
+  if (base === "") return;
+  const sitemapFile = join(src, "sitemap.xml");
+  const robotsFile = join(src, "robots.txt");
+  if (!existsSync(sitemapFile)) {
+    problems.push({ file: sitemapFile, line: 1, message: "missing src/sitemap.xml: it lists every page in every language" });
+    return;
+  }
+  if (!existsSync(robotsFile)) {
+    problems.push({ file: robotsFile, line: 1, message: "missing src/robots.txt: it points crawlers at the sitemap" });
+    return;
+  }
+
+  // The URLs the file tree publishes.
+  const expected = new Set<string>();
+  for (const page of pages) {
+    expected.add(base + page);
+    for (const language of languages) expected.add(`${base}${language}/${page}`);
+  }
+
+  const sitemap = readFileSync(sitemapFile, "utf8");
+  if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) {
+    problems.push({ file: sitemapFile, line: 1, message: "the sitemap declares the sitemaps.org 0.9 namespace on its <urlset>" });
+  }
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1] ?? "");
+  if (new Set(locs).size !== locs.length) {
+    problems.push({ file: sitemapFile, line: 1, message: "the sitemap lists a URL twice" });
+  }
+  for (const url of expected) {
+    if (!locs.includes(url)) problems.push({ file: sitemapFile, line: 1, message: `the sitemap is missing ${url}` });
+  }
+  for (const url of locs) {
+    if (!expected.has(url)) problems.push({ file: sitemapFile, line: 1, message: `${url} is not a page of the site: remove it or add the page` });
+  }
+
+  // Every page's hreflang block names the same URLs as the sitemap.
+  for (const page of pages) {
+    const alternates = new Map<string, string>();
+    alternates.set("en", base + page);
+    for (const language of languages) alternates.set(language, `${base}${language}/${page}`);
+    alternates.set("x-default", base + page);
+    for (const file of [join(src, page), ...languages.map((language) => join(src, language, page))]) {
+      const text = readFileSync(file, "utf8");
+      const entries = [...text.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => ({ hreflang: match[1] ?? "", href: match[2] ?? "" }));
+      const seen = new Set<string>();
+      for (const entry of entries) {
+        if (seen.has(entry.hreflang)) {
+          problems.push({ file, line: 1, message: `hreflang="${entry.hreflang}" appears more than once on this page` });
+        }
+        seen.add(entry.hreflang);
+      }
+      const found = new Map(entries.map((entry) => [entry.hreflang, entry.href]));
+      for (const [hreflang, url] of alternates) {
+        if (found.get(hreflang) !== url) {
+          problems.push({ file, line: 1, message: `hreflang="${hreflang}" must point at ${url}, the URL the sitemap lists` });
+        }
+      }
+      for (const hreflang of found.keys()) {
+        if (!alternates.has(hreflang)) problems.push({ file, line: 1, message: `unexpected hreflang="${hreflang}": the sitemap lists eight languages and x-default` });
+      }
+    }
+  }
+
+  const robots = readFileSync(robotsFile, "utf8");
+  if (!robots.includes(`Sitemap: ${base}sitemap.xml`)) {
+    problems.push({ file: robotsFile, line: 1, message: `robots.txt points at the sitemap with the line Sitemap: ${base}sitemap.xml` });
+  }
+  if (!/^User-agent: \*/m.test(robots)) {
+    problems.push({ file: robotsFile, line: 1, message: "robots.txt greets every crawler with the line User-agent: *" });
+  }
+  // A Disallow blocks every URL whose path starts with its value: reject any value that covers
+  // the whole site, which lives under the base URL's path (e.g. /dush-web/), not only "/".
+  const sitePath = new URL(base).pathname;
+  for (const match of robots.matchAll(/^[ \t]*Disallow:[ \t]*(\S*)[ \t]*$/gim)) {
+    const value = (match[1] ?? "").trim();
+    if (value !== "" && sitePath.startsWith(value)) {
+      problems.push({ file: robotsFile, line: lineOf(robots, match.index), message: `Disallow: ${value} blocks the whole site: every page lives under ${sitePath}` });
+    }
+  }
+}
+
 /** Leftovers that must never ship: a TEMP placeholder, the placeholder App Store link, old names. */
 function checkLeftovers(file: string, text: string, problems: Problem[]): void {
   for (const match of text.matchAll(/<!--\s*TEMP:/g)) {
@@ -277,6 +380,7 @@ function checkRules(): Problem[] {
     }
   }
   problems.push(...checkLanguages());
+  checkSeoFiles(problems);
 
   // One address for support and for privacy, and a way to the policy from every page.
   const privacy = readFileSync(join(src, "privacy.html"), "utf8");

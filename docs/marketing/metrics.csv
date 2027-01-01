@@ -1,0 +1,12 @@
+date,source,metric,value,notes
+"YYYY-MM-DD","manual log","action + output status","","owner action log: e.g. page published (URL), sitemap submission accepted, listing live (URL), post published (URL). Describes what we did, not what users did"
+"YYYY-MM-DD","Google Search Console","property verification status","","technical indexing diagnostic (allowed): verified / not verified, as displayed. No performance reports"
+"YYYY-MM-DD","Google Search Console","sitemap submission status","","technical indexing diagnostic: status as displayed in the Sitemaps report"
+"YYYY-MM-DD","Google Search Console","URL Inspection status for https://andrearr18.github.io/dush-web/index.html","","technical indexing diagnostic: index status as displayed for the stated URL; repeat per key URL"
+"YYYY-MM-DD","Google Search Console","Page indexing status","","technical indexing diagnostic: status as displayed in the Page indexing report. Not a traffic metric"
+"YYYY-MM-DD","Bing Webmaster Tools","property verification status","","technical indexing diagnostic, as displayed"
+"YYYY-MM-DD","Bing Webmaster Tools","sitemap submission status","","technical indexing diagnostic, as displayed"
+"YYYY-MM-DD","Bing Webmaster Tools","URL submission / inspection status","","technical indexing diagnostic, as displayed"
+"YYYY-MM-DD","public observation","web search: '<query>' — territory '<territory>'","","dated manual public-visibility check: does a dush URL appear? value = appears / does not appear / UNKNOWN. Public information only; no engagement or user data; no rank trackers"
+"YYYY-MM-DD","public observation","App Store search: '<term>' — storefront '<storefront>'","","dated manual public-visibility check: does dush for Mac appear? value = appears / does not appear / UNKNOWN. Public information only"
+"YYYY-MM-DD","manual log","notes","","one line: what changed, what to observe next month"
